@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useReducedMotion } from "./useReducedMotion";
 import { ArrowUpRight } from "lucide-react";
+import { trackGtmEvent } from "@/lib/gtm";
 
 export function InstagramCTA({ href }: { href: string }) {
   const reduced = useReducedMotion();
@@ -20,6 +21,7 @@ export function InstagramCTA({ href }: { href: string }) {
       rel="noopener noreferrer"
       className="instagram"
       style={{ x, y }}
+      onClick={() => trackGtmEvent("instagram_click")}
       whileHover={reduced ? undefined : "hover"}
       whileTap={reduced ? undefined : { scale: 0.97 }}
       onPointerMove={(event) => {
