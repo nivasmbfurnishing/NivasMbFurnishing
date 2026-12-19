@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans, Great_Vibes } from "next/font/google";
+import { Instrument_Serif, DM_Sans } from "next/font/google";
 import Script from "next/script";
-import { siteConfig } from "@/config/site-config";
+import { siteConfig, isPreview } from "@/config/site-config";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const serif = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: "variable",
+  weight: "400",
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -19,15 +19,8 @@ const sans = DM_Sans({
   display: "swap",
 });
 
-const script = Great_Vibes({
-  variable: "--font-script",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#381421",
+  themeColor: "#49142d",
   width: "device-width",
   initialScale: 1,
 };
@@ -45,11 +38,11 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !isPreview,
+    follow: !isPreview,
     googleBot: {
-      index: true,
-      follow: true,
+      index: !isPreview,
+      follow: !isPreview,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
@@ -63,10 +56,10 @@ export const metadata: Metadata = {
     description: siteConfig.seo.description,
     images: [
       {
-        url: "/images/christmas-card.jpg",
+        url: "/images/nivas.jpg",
         width: 1200,
         height: 630,
-        alt: "A warm Christmas living room from NIVAS by MB Furnishing",
+        alt: "A sunlit living room with curtains and embroidered cushions — NIVAS by MB Furnishing",
       },
     ],
   },
@@ -74,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
-    images: ["/images/christmas-card.jpg"],
+    images: ["/images/nivas.jpg"],
   },
 };
 
@@ -85,8 +78,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${cormorant.variable} ${sans.variable} ${script.variable} antialiased`}
+      lang="en-IN"
+      className={`${serif.variable} ${sans.variable} antialiased`}
     >
       <head>
         <Script id="google-tag-manager" strategy="beforeInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -94,9 +87,8 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-KK5SPWGJ');`}</Script>
-        <link rel="preload" as="image" href="/images/portrait.webp" media="(aspect-ratio < 11/20)" />
-        <link rel="preload" as="image" href="/images/tablet.webp" media="(11/20 <= aspect-ratio <= 1/1)" />
-        <link rel="preload" as="image" href="/images/salon.webp" media="(aspect-ratio > 1/1)" />
+        <link rel="preload" as="image" fetchPriority="high" href="/images/living-mobile.webp" media="(max-aspect-ratio: 4/5)" />
+        <link rel="preload" as="image" fetchPriority="high" href="/images/living.webp" media="(aspect-ratio > 4/5)" />
       </head>
       <body>
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK5SPWGJ" height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" /></noscript>

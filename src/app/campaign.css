@@ -1,0 +1,66 @@
+/* Seasonal invitation */
+.campaign {
+  --paper: #f7ede1;
+  --brass: #86532c;
+  isolation: isolate; position: relative; overflow: hidden;
+  margin: clamp(20px, 3.3vw, 86px) 3.3vw 0;
+  color: #3e201c; background: var(--paper);
+}
+.campaign-art, .campaign::before {
+  position: absolute; inset: 0; z-index: -2;
+}
+.campaign-art img { object-fit: cover; object-position: 72% center; }
+.campaign::before {
+  content: ""; z-index: -1;
+  background: linear-gradient(90deg, #fcf3e773, #fff6e8a6 38%, transparent 55%);
+}
+.campaign-frame {
+  position: absolute; inset: clamp(10px, 1.18vw, 26px); pointer-events: none;
+  border: 1px solid #9e673a70; transition: border-color .65s ease;
+}
+.campaign:is(:hover,:focus-within) .campaign-frame { border-color: #90592bb0; }
+.campaign-copy {
+  padding: clamp(68px, 7.6vw, 180px) 5.7%;
+  width: 58%; display: flex; flex-direction: column; justify-content: center;
+  min-height: 41vw;
+}
+.campaign .eyebrow { color: var(--brass); gap: 12px; margin-bottom: clamp(12px, 1.7vw, 34px); }
+.campaign .eyebrow::before { display: none; }
+.campaign .eyebrow span {
+  width: 24px; height: 28px; background: currentColor;
+  clip-path: polygon(50% 0,56% 35%,85% 19%,66% 45%,100% 50%,66% 55%,85% 81%,56% 65%,50% 100%,44% 65%,15% 81%,34% 55%,0 50%,34% 45%,15% 19%,44% 35%);
+  transition: transform 1.4s var(--ease);
+}
+.campaign:is(:hover,:focus-within) .eyebrow span { transform: rotate(90deg); }
+.campaign h2 { font-size: min(7.75vw, 190px); line-height: 1; letter-spacing: -.036em; }
+.campaign h2 em { color: var(--burgundy); }
+.campaign-description {
+  max-width: 38ch; font-size: clamp(16px,1.24vw,23px); line-height: 1.65;
+  margin-block: clamp(18px,1.7vw,36px) clamp(26px,2.35vw,46px); text-wrap: pretty;
+}
+.campaign .actions { gap: clamp(20px, 2vw, 42px); }
+.campaign .button { background: var(--burgundy); color: var(--ivory); gap: 14px; }
+.campaign .button:hover { background: var(--wine); }
+.campaign .ink-link { color: var(--wine); gap: 9px; }
+@media (min-width: 721px) and (max-width: 1060px) {
+  .campaign-copy { padding-inline: 4.5%; }
+  .campaign .actions { gap: 14px; }
+  .campaign .button { padding-inline: 16px; min-height: 48px; }
+  .campaign .button, .campaign .ink-link { font-size: 10px; letter-spacing: .09em; }
+  .campaign::before { background: linear-gradient(90deg,#fcf3e791,#fff6e8db 44%,transparent 65%); }
+}
+@media (max-width: 720px) {
+  .campaign { margin-inline: 4vw; }
+  .campaign-art { bottom: auto; height: 72vw; }
+  .campaign-art img { object-position: 95% 50%; }
+  .campaign::before { background: linear-gradient(transparent 37vw, var(--paper) 63vw); }
+  .campaign-copy {
+    width: 100%; padding: 61vw 7% 40px; text-align: center; align-items: center;
+  }
+  .campaign h2 { font-size: 14vw; }
+  .campaign .eyebrow { margin-bottom: 14px; }
+  .campaign .eyebrow span { width: 18px; height: 22px; }
+  .campaign-description { margin-block: 15px 22px; font-size: 15px; }
+  .campaign .actions { flex-direction: column; gap: 8px; }
+  .campaign .button { min-height: 50px; }
+}
