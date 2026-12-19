@@ -37,6 +37,10 @@ export const metadata: Metadata = {
   title: siteConfig.seo.title,
   description: siteConfig.seo.description,
   keywords: [...siteConfig.seo.keywords],
+  authors: [{ name: siteConfig.brandName, url: siteConfig.siteUrl }],
+  creator: siteConfig.brandName,
+  publisher: siteConfig.brandName,
+  category: "Home Furnishings & Decor",
   alternates: {
     canonical: "/",
   },
