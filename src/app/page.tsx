@@ -60,13 +60,13 @@ export default function HomePage() {
       <BrandLoader />
       <main id="main">
         <Hero />
+        <InstagramReels />
         <CampaignBanner />
         <BrandStory />
         <Collections />
         <MaterialExperience />
         <LifestyleGallery />
         <BrandsCarousel />
-        <InstagramReels />
         <JournalSpread />
         <Showroom />
         <Contact />

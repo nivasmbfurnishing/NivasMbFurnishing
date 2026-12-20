@@ -6,7 +6,7 @@
   --intervals: 3;
   position: relative;
 }
-.sequence.collections { --intervals: 7; background: var(--linen); }
+.sequence.collections { background: var(--linen); }
 .step-target { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .sequence::after { content: ""; display: block; height: calc(var(--intervals) * var(--step)); }
 .sequence-frame { position: relative; min-height: var(--frame); display: grid; align-items: center; }
@@ -32,7 +32,7 @@
 .collection-copy, .collection-figure { display: flex; flex-direction: column; min-width: 0; }
 .collection-copy .eyebrow { margin-bottom: clamp(8px, 1.8svh, 26px); }
 .explorer h2 { font-size: min(5.1vw, 7.8svh, 100px); line-height: .99; margin-bottom: clamp(18px, 3svh, 52px); }
-.collection-list { flex: 1; display: grid; grid-template-rows: repeat(8, 1fr); border-top: var(--hairline); }
+.collection-list { flex: 1; display: grid; grid-auto-rows: 1fr; border-top: var(--hairline); }
 .collection-list button {
   position: relative; display: flex; align-items: center; gap: 1.45vw; text-align: left;
   font: 400 min(2.35vw, 3.6svh, 46px)/1.1 var(--display); border-bottom: var(--hairline);
@@ -54,6 +54,10 @@
   font-size: clamp(14px, 1.08vw, 18px); line-height: 1.56; margin-top: clamp(14px, 2.3svh, 35px); min-height: 4.68em;
 }
 .folio { color: var(--burgundy); padding-top: .3em; }
+.flooring-options { display: flex; gap: 1.6em; }
+.flooring-options button { min-height: 40px; font-size: .95em; font-weight: 500; }
+.flooring-options button:hover, .flooring-options [aria-pressed=true] { color: var(--burgundy); }
+.flooring-options [aria-pressed=true] { text-decoration: underline; text-underline-offset: .4em; }
 .collection-figure p, .rooms .ink-link span { animation: step-copy .48s var(--ease); }
 @keyframes step-copy { from { opacity: .2; transform: translateY(5px); } }
 

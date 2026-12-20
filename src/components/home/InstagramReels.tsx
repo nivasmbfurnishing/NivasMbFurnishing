@@ -18,7 +18,7 @@ export function InstagramReels() {
 
   if (!reels.length) return null;
   return (
-    <section className="reels space" data-nav="collections" id="reels" aria-label="Instagram reels" aria-roledescription="carousel">
+    <section className="reels space" data-nav="reels" id="reels" aria-label="Instagram reels" aria-roledescription="carousel">
       <div className="wrap reels-heading">
         <div>
           <ContactLink to="instagram" className="profile">

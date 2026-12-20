@@ -12,3 +12,4 @@ export const brands = [
   // { id: "nuhome", name: "NuHome" },
   { id: "somfy", name: "Somfy" },
 ];
+ 

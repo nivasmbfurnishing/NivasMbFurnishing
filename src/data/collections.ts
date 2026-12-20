@@ -39,7 +39,17 @@ export const collections = [
     alt: "A group of sculptural stoneware vessels on a wooden sideboard",
     detail: "Choose a single vase for a quiet corner, or bring candles, small sculptures and flowers together on a console.",
   },
+  {
+    id: "flooring", title: "Wooden Flooring",
+    alt: "Sunlight across honey-toned herringbone flooring beside a linen armchair",
+    detail: "Ask NIVAS about available Mikasa engineered wood finishes from Beautiful Homes by Asian Paints.",
+  },
 ];
+
+export const flooringPlanks = {
+  id: "flooring-planks",
+  alt: "Long walnut-toned floorboards running towards an olive armchair and sheer curtains",
+};
 
 export const materials = [
   { id: "linen", title: "Woven linen", alt: "Open strands in a fold of undyed linen" },

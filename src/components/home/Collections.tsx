@@ -1,20 +1,26 @@
 "use client";
 
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { collections } from "@/data/collections";
+import { useState, type CSSProperties } from "react";
+import { collections, flooringPlanks } from "@/data/collections";
 import { Arrows } from "@/components/ui/Arrows";
 import { useSwipe } from "@/components/ui/useSwipe";
 import { useScrollSequence } from "@/components/ui/useScrollSequence";
 import { SequencePhotos } from "@/components/ui/SequencePhotos";
 
+const photos = [...collections, flooringPlanks];
+
 export function Collections() {
   const { root, index, choose, setPreview } = useScrollSequence(collections.length);
+  const [planks, setPlanks] = useState(false);
   const item = collections[index];
+  const flooring = item.id === "flooring";
   const move = (delta: number) => choose(index + delta);
   const swipe = useSwipe(move);
 
   return (
-    <section ref={root} id="collections" data-nav="collections" className="collections sequence">
+    <section ref={root} id="collections" data-nav="collections" className="collections sequence"
+      style={{ "--intervals": collections.length - 1 } as CSSProperties}>
       {collections.map(({ id }, i) => <span aria-hidden="true" key={id} className="step-target" style={{ top: "calc(var(--step) * " + i + ")" }} id={"collection-" + id} />)}
       <div className="sequence-frame">
         <div className="wrap explorer">
@@ -42,10 +48,18 @@ export function Collections() {
             </div>
           </div>
           <figure className="collection-figure" {...swipe}>
-            <SequencePhotos photos={collections} index={index} />
+            <SequencePhotos photos={photos} index={flooring && planks ? collections.length : index} />
             <figcaption>
               <span className="folio">0{index + 1} / 0{collections.length}</span>
-              <p key={item.id}><span className="sr-only">{item.title}. </span>{item.detail}</p>
+              <div key={item.id}>
+                <p><span className="sr-only">{item.title}. </span>{item.detail}</p>
+                {flooring && (
+                  <div className="flooring-options" role="group" aria-label="Preview a flooring pattern">
+                    <button type="button" aria-pressed={!planks} onClick={() => setPlanks(false)}>Herringbone</button>
+                    <button type="button" aria-pressed={planks} onClick={() => setPlanks(true)}>Long planks</button>
+                  </div>
+                )}
+              </div>
             </figcaption>
           </figure>
         </div>

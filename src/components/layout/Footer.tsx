@@ -26,7 +26,6 @@ export function Footer() {
             {navigation.map(({ id, label, href }) => <Link key={id} href={href}>{label}</Link>)}
             <Link href="/#gallery">Gallery</Link>
             <Link href="/#brands">Brands</Link>
-            <Link href="/#reels">Reels</Link>
           </nav>
           <nav aria-label="Collections">
             <h2>Collections</h2>

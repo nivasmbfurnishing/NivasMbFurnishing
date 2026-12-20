@@ -21,12 +21,13 @@ export const siteConfig = {
   seo: {
     title: "NIVAS by MB Furnishing | Premium Home Furnishings & Décor in Jamshedpur",
     description:
-      "Explore premium curtains, upholstery fabrics, bedding, blinds and home décor at NIVAS by MB Furnishing in Bistupur, Jamshedpur. Plan a visit to the showroom.",
+      "Explore premium curtains, upholstery fabrics, bedding, blinds, wooden flooring and home décor at NIVAS by MB Furnishing in Bistupur, Jamshedpur.",
     keywords: [
       "NIVAS by MB Furnishing",
       "MB Furnishing",
       "home furnishing Jamshedpur",
       "curtains in Bistupur",
+      "wooden flooring in Jamshedpur",
       "home décor Jamshedpur",
     ],
   },
@@ -34,6 +35,7 @@ export const siteConfig = {
 
 export const navigation = [
   { id: "home", label: "Home", href: "/#home" },
+  { id: "reels", label: "Reels", href: "/#reels" },
   { id: "story", label: "Our Story", href: "/#story" },
   { id: "collections", label: "Collections", href: "/#collections" },
   { id: "journal", label: "Journal", href: "/journal" },

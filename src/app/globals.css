@@ -249,7 +249,7 @@ h1 > span > * { display: block; }
 h1 em { letter-spacing: -.035em; word-spacing: .035em; }
 .hero-intro { margin: clamp(25px, 2vw, 39px) 0 clamp(30px, 2.6vw, 52px); font-size: clamp(16px, 1.23vw, 22px); line-height: 1.66; font-weight: 400; max-width: 46ch; text-wrap: pretty; }
 .hero .ink-link, .rooms .ink-link { color: var(--ivory); }
-.hero-foot { position: absolute; bottom: clamp(28px, 4.6svh, 60px); left: var(--edge); right: var(--edge); display: flex; justify-content: space-between; align-items: center; }
+.hero-foot { position: absolute; bottom: clamp(28px, 4.6svh, 60px); left: var(--edge); right: var(--edge); display: flex; justify-content: flex-end; align-items: center; }
 .scroll-cue, .hero-slider, .counter { display: flex; align-items: center; }
 .scroll-cue { gap: 14px; font-size: 10px; letter-spacing: .2em; min-height: 44px; }
 .scroll-cue svg { height: 26px; width: 20px; transition: transform .4s; }
@@ -314,7 +314,8 @@ h1 em { letter-spacing: -.035em; word-spacing: .035em; }
   .ink-link svg { width: 16px; }
   .hero .actions { display: flex; flex-direction: column; align-items: start; gap: 5px; }
   .hero-foot { bottom: 23px; }
-  .hero-slider { width: 100%; justify-content: space-between; gap: 6px; }
+  .hero-slider { gap: 4px; }
+  .hero-slider .counter { display: none; }
   .hero-playback { margin-left: auto; }
   .arrows { gap: 8px; }
   .circle { width: 44px; }

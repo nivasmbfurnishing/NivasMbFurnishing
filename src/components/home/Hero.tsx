@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { rooms } from "@/data/collections";
-import { campaign } from "@/config/campaign";
 import { useReducedMotion } from "@/components/useReducedMotion";
 import { Arrows } from "@/components/ui/Arrows";
 import { useDecodedSlide } from "@/components/ui/useDecodedSlide";
@@ -68,7 +67,6 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-foot">
-        <a href={campaign.enabled ? "#campaign" : "#story"} className="scroll-cue"><ArrowDown /> Scroll to explore</a>
         <div className="hero-slider">
           <span className="sr-only" aria-live={rotate ? "off" : "polite"}>{slides[slide].name}, {slide + 1} of {slides.length}</span>
           <div className="counter" aria-hidden="true">
