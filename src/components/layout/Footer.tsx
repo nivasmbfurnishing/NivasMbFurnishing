@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { navigation, siteConfig } from "@/config/site-config";
 import { collections } from "@/data/collections";
@@ -11,7 +12,7 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-columns">
           <div className="footer-identity">
-            <a href="#home"><Logo /></a>
+            <Link href="/#home"><Logo /></Link>
             <p>Home furnishings &amp; décor<br />in Jamshedpur.</p>
             <div className="social-links">
               <ContactLink to="instagram"><InstagramIcon /><span className="sr-only">Instagram</span></ContactLink>
@@ -22,23 +23,26 @@ export function Footer() {
           </div>
           <nav aria-label="Footer">
             <h2>Discover</h2>
-            {navigation.map(({ id, label }) => <a key={id} href={"#" + id}>{label}</a>)}
+            {navigation.map(({ id, label, href }) => <Link key={id} href={href}>{label}</Link>)}
+            <Link href="/#gallery">Gallery</Link>
+            <Link href="/#brands">Brands</Link>
+            <Link href="/#reels">Reels</Link>
           </nav>
           <nav aria-label="Collections">
             <h2>Collections</h2>
-            {collections.map(({ id, title }) => <a key={id} href={"#collection-" + id}>{title}</a>)}
+            {collections.map(({ id, title }) => <Link key={id} href={"/#collection-" + id}>{title}</Link>)}
           </nav>
           <div className="footer-visit">
             <h2>Visit the showroom</h2>
             <Address />
             <ContactLink to="phone"><Phone />{siteConfig.displayPhone}</ContactLink>
             <ContactLink to="maps"><MapPin />Get directions</ContactLink>
-            <a href="#enquiry">Make an enquiry <ArrowUpRight /></a>
+            <Link href="/#enquiry">Make an enquiry <ArrowUpRight /></Link>
           </div>
         </div>
         <div className="colophon">
           <p>© 2026 {siteConfig.brandName}</p>
-          <a href="#home">Back to top <ArrowUp /></a>
+          <a href="#main">Back to top <ArrowUp /></a>
         </div>
       </div>
     </footer>

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, DM_Sans } from "next/font/google";
 import Script from "next/script";
 import { siteConfig, isPreview } from "@/config/site-config";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 const serif = Instrument_Serif({
@@ -87,12 +89,13 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-KK5SPWGJ');`}</Script>
-        <link rel="preload" as="image" fetchPriority="high" href="/images/living-mobile.webp" media="(max-aspect-ratio: 4/5)" />
-        <link rel="preload" as="image" fetchPriority="high" href="/images/living.webp" media="(aspect-ratio > 4/5)" />
       </head>
       <body>
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK5SPWGJ" height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" /></noscript>
+        <a className="skip" href="#main">Skip to content</a>
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

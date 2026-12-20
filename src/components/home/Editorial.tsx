@@ -44,7 +44,7 @@ export function MaterialExperience() {
 
 export function Showroom() {
   return (
-    <section className="showroom wrap space" id="showroom" data-nav="showroom">
+    <section className="showroom wrap space" id="showroom" data-nav="contact">
       <div className="show-info">
         <p className="eyebrow">Bistupur, Jamshedpur</p>
         <h2>Experience NIVAS,<br /><em>In Person.</em></h2>

@@ -17,7 +17,7 @@ export function LifestyleGallery() {
   const swipe = useSwipe((step) => choose(index + step));
 
   return (
-    <section ref={root} id="gallery" data-nav="gallery" className="sequence" aria-label="Room inspiration">
+    <section ref={root} id="gallery" data-nav="collections" className="sequence" aria-label="Room inspiration">
       {scenes.map(({ id }, i) => <span key={id} aria-hidden="true" className="step-target" style={{ top: "calc(var(--step) * " + i + ")" }} />)}
       <div className="rooms sequence-frame" {...swipe}>
         <SequencePhotos photos={scenes} index={index} wide />

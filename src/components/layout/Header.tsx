@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { motion } from "framer-motion";
@@ -8,63 +10,90 @@ import { Logo } from "@/components/ui/Brand";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { WhatsAppIcon } from "@/components/ui/Social";
 import { useReducedMotion } from "@/components/useReducedMotion";
+import { Ambience } from "./Ambience";
 
 export function Header() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const path = usePathname();
   const reduced = useReducedMotion();
   const [compact, setCompact] = useState(false);
-  const [active, setActive] = useState("home");
+  const [section, setSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const active = path === "/" ? section : "journal";
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-nav]"));
-    function update() {
-      setCompact(window.scrollY > 48);
-      const current = sections.filter((s) => s.getBoundingClientRect().top <= window.innerHeight * 0.35).pop();
-      setActive(current?.dataset.nav ?? "home");
-    }
     const desktop = window.matchMedia("(min-width: 960px)");
     const closeOnResize = () => { if (desktop.matches) dialog.current?.close(); };
     desktop.addEventListener("change", closeOnResize);
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => {
-      desktop.removeEventListener("change", closeOnResize);
-      window.removeEventListener("scroll", update);
-    };
+    return () => desktop.removeEventListener("change", closeOnResize);
   }, []);
 
+  useEffect(() => {
+    if (path !== "/") return;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main [data-nav]"));
+    let stops: { y: number; name: string }[] = [];
+    let last = "";
+    let small: boolean | undefined;
+    function update() {
+      const y = window.scrollY;
+      const name = stops.find((stop) => stop.y <= y)?.name ?? "home";
+      if (last !== name) setSection(last = name);
+      if (small !== (y > 48)) setCompact(small = y > 48);
+    }
+    function measure() {
+      stops = sections.map((s) => ({
+        y: s.getBoundingClientRect().top + window.scrollY - window.innerHeight * .35,
+        name: s.dataset.nav!,
+      })).reverse();
+      update();
+    }
+    const resize = new ResizeObserver(measure);
+    sections.forEach((s) => resize.observe(s));
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", update);
+    };
+  }, [path]);
+
   return (
-    <header className={compact ? "mast compact" : "mast"}>
-      <a href="#home" aria-label="NIVAS home"><Logo /></a>
+    <header className={compact || path !== "/" ? "mast compact" : "mast"}>
+      <Link href="/#home" aria-label="NIVAS home"><Logo /></Link>
       <nav aria-label="Main" className="desktop-nav">
-        {navigation.map(({ id, label }) => (
-          <a href={"#" + id} key={id} aria-current={active === id ? "location" : undefined}>
+        {navigation.map(({ id, label, href }) => (
+          <Link href={href} key={id} aria-current={active === id ? "location" : undefined}>
             {label}
-            {active === id && <motion.span className="nav-rule" layoutId="section" transition={{ duration: reduced ? 0 : 0.4 }} />}
-          </a>
+            {active === id && <motion.span className="nav-rule" layoutId="section" transition={{ duration: reduced ? 0 : .38 }} />}
+          </Link>
         ))}
       </nav>
-      <ContactLink className="visit" to="whatsapp"><WhatsAppIcon /> WhatsApp <ArrowUpRight /></ContactLink>
+      <div className="mast-actions">
+        <Ambience />
+        <ContactLink className="visit" to="whatsapp"><WhatsAppIcon /> WhatsApp <ArrowUpRight /></ContactLink>
+      </div>
       <button type="button" className="menu-button" aria-label="Open navigation" aria-expanded={menuOpen}
         aria-controls="menu" onClick={() => { dialog.current?.showModal(); setMenuOpen(true); }}>
         <span /><span />
       </button>
-      <dialog ref={dialog} id="menu" className="menu" aria-label="Navigation"
-        onClose={() => setMenuOpen(false)}>
+      <dialog ref={dialog} id="menu" className="menu" aria-label="Navigation" onClose={() => setMenuOpen(false)}>
         <div className="menu-head">
           <Logo />
           <button className="circle" aria-label="Close navigation" onClick={() => dialog.current?.close()}><X /></button>
         </div>
         <nav aria-label="Mobile">
-          {navigation.map(({ id, label }, i) => (
-            <motion.a key={id} href={"#" + id} onClick={() => dialog.current?.close()}
-              initial={false} animate={{ opacity: menuOpen ? 1 : 0, y: menuOpen || reduced ? 0 : 20 }}
-              transition={{ duration: reduced ? 0 : 0.35, delay: menuOpen && !reduced ? i * 0.047 : 0 }}>
-              {label}<ArrowUpRight />
-            </motion.a>
+          {navigation.map(({ id, label, href }, i) => (
+            <motion.div key={id} initial={false} animate={{ opacity: menuOpen ? 1 : 0, y: menuOpen || reduced ? 0 : 16 }}
+              transition={{ duration: reduced ? 0 : .33, delay: menuOpen && !reduced ? i * .045 : 0 }}>
+              <Link href={href} aria-current={active === id ? "location" : undefined} onClick={() => dialog.current?.close()}>
+                {label}<ArrowUpRight />
+              </Link>
+            </motion.div>
           ))}
         </nav>
+        <Link className="button" href="/#showroom" onClick={() => dialog.current?.close()}>Visit Showroom <ArrowUpRight /></Link>
       </dialog>
     </header>
   );

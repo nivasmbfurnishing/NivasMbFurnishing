@@ -8,7 +8,7 @@ import { useLoop } from "@/components/ui/useLoop";
 export function BrandsCarousel() {
   const { track, move } = useLoop(42);
   return (
-    <section id="brands" data-nav="brands" className="brands space" aria-label="Brands at NIVAS" aria-roledescription="carousel">
+    <section id="brands" data-nav="collections" className="brands space" aria-label="Brands at NIVAS" aria-roledescription="carousel">
       <div className="wrap brand-heading">
         <div>
           <p className="eyebrow">Brands at NIVAS</p>
@@ -21,7 +21,7 @@ export function BrandsCarousel() {
           <ul key={copy} aria-hidden={copy !== 0}>
             {brands.map(({ id, name }) => (
               <li key={id} className={id}>
-                <div><Image src={"/partners/logos/" + id + ".png"} alt={name} fill unoptimized /></div>
+                <div><Image src={"/partners/logos/" + id + ".png"} alt={name} fill draggable={false} unoptimized /></div>
               </li>
             ))}
           </ul>

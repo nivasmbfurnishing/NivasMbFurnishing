@@ -11,16 +11,32 @@ export function ScrollMotion() {
     else window.addEventListener("load", enableSmoothLinks, { once: true });
     const media = gsap.matchMedia();
     let disposed = false;
+    let refreshFrame = 0;
+    const events = new AbortController();
     import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
       if (disposed) return;
       gsap.registerPlugin(ScrollTrigger);
+      function scheduleRefresh() {
+        if (disposed || refreshFrame || document.hidden) return;
+        refreshFrame = requestAnimationFrame(() => {
+          refreshFrame = 0;
+          ScrollTrigger.refresh();
+        });
+      }
+      document.fonts.ready.then(scheduleRefresh);
+      window.addEventListener("load", scheduleRefresh, { once: true, signal: events.signal });
+      document.addEventListener("visibilitychange", scheduleRefresh, { signal: events.signal });
+      // The photographs use reserved aspect ratios. Refresh when a section changes size.
+      const resize = new ResizeObserver(scheduleRefresh);
+      resize.observe(document.body);
+      events.signal.addEventListener("abort", () => resize.disconnect());
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const entrance = (trigger: string) => ({ trigger, start: "top 92%", once: true });
         const campaign = document.querySelector("#campaign");
         if (campaign) {
           gsap.from(".campaign-art", {
             scale: 1.09, transformOrigin: "74% 45%", ease: "none",
-            scrollTrigger: { trigger: campaign, start: "top bottom", end: "bottom 45%", scrub: .7 },
+            scrollTrigger: { trigger: campaign, start: "top bottom", end: "bottom 45%", scrub: true },
           });
           gsap.from(".campaign-copy > *", {
             y: 18, opacity: 0, stagger: .09, duration: .8, ease: "power3.out",
@@ -38,7 +54,7 @@ export function ScrollMotion() {
         gsap.from(".explorer h2", { y: 26, duration: 0.85, scrollTrigger: entrance(".explorer") });
         gsap.fromTo(".swatches img", { yPercent: -6 }, {
           yPercent: 6, ease: "none",
-          scrollTrigger: { trigger: ".swatches", start: "top bottom", end: "bottom top", scrub: 0.5 },
+          scrollTrigger: { trigger: ".swatches", start: "top bottom", end: "bottom top", scrub: true },
         });
         gsap.from(".show-photos > div", {
           y: 40, stagger: 0.14, duration: 1, ease: "power3.out", scrollTrigger: entrance(".show-photos"),
@@ -54,7 +70,7 @@ export function ScrollMotion() {
         });
         gsap.fromTo(".swatches", { xPercent: -2 }, {
           xPercent: 2, ease: "none",
-          scrollTrigger: { trigger: ".materials", start: "top bottom", end: "bottom top", scrub: 0.6 },
+          scrollTrigger: { trigger: ".materials", start: "top bottom", end: "bottom top", scrub: true },
         });
       });
     });
@@ -62,6 +78,8 @@ export function ScrollMotion() {
       window.removeEventListener("load", enableSmoothLinks);
       delete document.documentElement.dataset.scrollBehavior;
       disposed = true;
+      events.abort();
+      cancelAnimationFrame(refreshFrame);
       media.revert();
     };
   }, []);

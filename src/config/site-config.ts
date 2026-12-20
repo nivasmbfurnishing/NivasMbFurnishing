@@ -33,14 +33,11 @@ export const siteConfig = {
 } as const;
 
 export const navigation = [
-  { id: "home", label: "Home" },
-  { id: "story", label: "Our Story" },
-  { id: "collections", label: "Collections" },
-  { id: "gallery", label: "Gallery" },
-  { id: "brands", label: "Brands" },
-  { id: "reels", label: "Reels" },
-  { id: "showroom", label: "Showroom" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", href: "/#home" },
+  { id: "story", label: "Our Story", href: "/#story" },
+  { id: "collections", label: "Collections", href: "/#collections" },
+  { id: "journal", label: "Journal", href: "/journal" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
 export const isPreview = process.env.VERCEL_ENV === "preview" || process.env.NIVAS_PREVIEW === "1";
