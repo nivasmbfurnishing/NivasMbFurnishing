@@ -39,7 +39,9 @@ The window guide uses [IKEA’s layering guidance](https://www.ikea.com/in/en/ro
 
 ## Sound
 
-[Light through linen](public/audio/nivas-ambience.mp3) is an original 24-bar instrumental loop at 64 beats per minute. The piano-like notes and sustained strings were synthesised for this site without third-party recordings. The shared header loads and decodes it only on a button press. Client-side navigation keeps the same player. Returning visitors can resume from the button after reloading. The player suspends while the document is hidden or any reel is open.
+The website plays the supplied [Clavier piano recording](public/audio/clavier-music-waltz-in-a-minor-chopin-268549.mp3). The file is in `public/audio`. Playback uses the existing quiet volume, fades and loop.
+
+The [header player](src/components/layout/Ambience.tsx) requests playback on entry, then fetches the track at low priority once the browser allows sound. If [autoplay is restricted](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay), the first click, tap or key press can start it. The header button fades the music out or back in. An explicit pause persists across visits in `nivas-music`. Music continues across client-side navigation and pauses while the page is hidden or a reel is open.
 
 ## Content and evidence
 

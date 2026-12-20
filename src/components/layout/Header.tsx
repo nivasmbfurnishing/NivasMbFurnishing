@@ -21,6 +21,14 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const active = path === "/" ? section : "journal";
 
+  function handleHomeClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    if (path === "/" && (href === "/#home" || href === "/")) {
+      e.preventDefault();
+      dialog.current?.close();
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
+  }
+
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 960px)");
     const closeOnResize = () => { if (desktop.matches) dialog.current?.close(); };
@@ -61,10 +69,10 @@ export function Header() {
 
   return (
     <header className={compact || path !== "/" ? "mast compact" : "mast"}>
-      <Link href="/#home" aria-label="NIVAS home"><Logo /></Link>
+      <Link href="/#home" aria-label="NIVAS home" onClick={(e) => handleHomeClick(e, "/#home")}><Logo /></Link>
       <nav aria-label="Main" className="desktop-nav">
         {navigation.map(({ id, label, href }) => (
-          <Link href={href} key={id} aria-current={active === id ? "location" : undefined}>
+          <Link href={href} key={id} aria-current={active === id ? "location" : undefined} onClick={(e) => handleHomeClick(e, href)}>
             {label}
             {active === id && <motion.span className="nav-rule" layoutId="section" transition={{ duration: reduced ? 0 : .38 }} />}
           </Link>
@@ -87,7 +95,7 @@ export function Header() {
           {navigation.map(({ id, label, href }, i) => (
             <motion.div key={id} initial={false} animate={{ opacity: menuOpen ? 1 : 0, y: menuOpen || reduced ? 0 : 16 }}
               transition={{ duration: reduced ? 0 : .33, delay: menuOpen && !reduced ? i * .045 : 0 }}>
-              <Link href={href} aria-current={active === id ? "location" : undefined} onClick={() => dialog.current?.close()}>
+              <Link href={href} aria-current={active === id ? "location" : undefined} onClick={(e) => { dialog.current?.close(); handleHomeClick(e, href); }}>
                 {label}<ArrowUpRight />
               </Link>
             </motion.div>

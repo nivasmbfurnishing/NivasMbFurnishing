@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,7 +35,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export default async function ArticlePage({ params }: Params) {
+export default function ArticlePage({ params }: Params) {
+  return (
+    <main id="main" className="journal-page">
+      <Suspense
+        fallback={
+          <div className="feature-heading wrap">
+            <p className="eyebrow">The NIVAS Journal</p>
+          </div>
+        }
+      >
+        <ArticleBody params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function ArticleBody({ params }: Params) {
   const story = await getStory(params);
   const { siteUrl, brandName } = siteConfig;
   const { minutes, words } = stats(story);
@@ -69,7 +86,7 @@ export default async function ArticlePage({ params }: Params) {
   };
   const related = stories.length > 1 ? stories[(stories.indexOf(story) + 1) % stories.length] : undefined;
   return (
-    <main id="main" className="journal-page">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
       <article className="feature">
         <div className="reading-progress" aria-hidden="true" />
@@ -133,6 +150,6 @@ export default async function ArticlePage({ params }: Params) {
         </div>
         {related && <div><h2 className="eyebrow">Read next</h2><StoryPreview story={related} /></div>}
       </section>
-    </main>
+    </>
   );
 }

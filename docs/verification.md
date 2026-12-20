@@ -1,6 +1,12 @@
 # NIVAS Journal and homepage verification
 
-## 20 December 2026
+## NIVAS signature music, 20 December 2026
+
+The production build, TypeScript and ESLint passed. The new stereo MP3 decodes to 153.6 seconds at 32 kHz. FFmpeg measured −20.9 LUFS integrated and −10.1 dBTP. Playback gain of 0.24 brings the steady-state programme level to approximately −33.3 LUFS before device volume. The separate six-second signature stays outside the public folder.
+
+Tests used local Chrome at desktop and emulated phone sizes under both autoplay policies. When blocked, the player waited to fetch music until a click, tap or key press allowed playback. Checks covered a single looping source through navigation, fade-in, rapid pause and restart, persisted silence across reloads, private storage errors, a cancelled download and a retry after a simulated missing MP3. Opening a reel or simulating a hidden tab suspended the context. Closing the reel or returning to the tab restored playback when enabled. These checks did not cover physical phones or Safari.
+
+## Earlier Journal build, 20 December 2026
 
 The local Next.js production server ran on port 3418. ESLint, TypeScript and the production build passed. The build emitted static HTML for the homepage, Journal index and both article slugs. All work stayed on `temperory`.
 
