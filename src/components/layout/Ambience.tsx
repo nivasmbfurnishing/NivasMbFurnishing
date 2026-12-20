@@ -27,8 +27,8 @@ export function Ambience() {
   const active = status === "playing" || status === "loading";
 
   useEffect(() => {
-    let enabled = true;
-    try { enabled = localStorage.getItem(key) !== "off"; } catch { /* Storage is optional. */ }
+    let enabled = false;
+    try { enabled = localStorage.getItem(key) === "on"; } catch { /* Storage is optional. */ }
 
     let player: ReturnType<typeof createPlayer> | null = null;
     let fadeTimer: number | undefined;
