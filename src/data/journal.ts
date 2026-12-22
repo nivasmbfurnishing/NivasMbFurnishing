@@ -1,6 +1,11 @@
 import { bistupur } from "@/content/journal/bistupur";
 import { curtains } from "@/content/journal/curtains";
 import { furnishing } from "@/content/journal/furnishing";
+import { upholstery } from "@/content/journal/upholstery";
+import { bedding } from "@/content/journal/bedding";
+import { blinds } from "@/content/journal/blinds";
+import { flooring } from "@/content/journal/flooring";
+import { bedsheetsBistupur } from "@/content/journal/bedsheets-bistupur";
 import { collections, materials, rooms } from "./collections";
 
 export type Photo = { id: string; alt: string };
@@ -26,7 +31,7 @@ export type Story = {
   }[];
 };
 
-export const stories: Story[] = [bistupur, curtains, furnishing];
+export const stories: Story[] = [bistupur, curtains, furnishing, upholstery, bedding, blinds, flooring, bedsheetsBistupur];
 
 export function findPhoto(id: string | Photo): Photo {
   if (typeof id !== "string") return id;
