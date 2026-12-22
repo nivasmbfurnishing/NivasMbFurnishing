@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site-config";
 import type { Story } from "@/data/journal";
 
 export const furnishing: Story = {
@@ -8,7 +9,7 @@ export const furnishing: Story = {
   seoTitle: "7 Timeless Luxury Home Furnishing Ideas | The NIVAS Journal",
   description: "Style a welcoming Indian home with seven ideas for choosing sofa fabrics, layered bedding, curtains, crockery and home décor from NIVAS in Jamshedpur.",
   published: "2026-12-20",
-  modified: "2026-12-20",
+  modified: "2026-12-22",
   intro: "Think of the room people drift back to after dinner. There is a seat for everyone, somewhere to put down a cup, and light that makes you want to stay a little longer. How do you furnish for that feeling?",
   cover: { id: "journal-living", alt: "An oatmeal sofa with olive cushions and a printed lumbar beneath a rust-coloured painting, facing a low walnut table" },
   chapters: [
@@ -78,7 +79,7 @@ export const furnishing: Story = {
         "Stand in the passage and notice which rooms you can see at the same time. The border of a rug in the living room might suggest the colour of a vase on the dining table. That colour could reappear, much paler, in the stitching on a bedroom quilt.",
         "Repetition can also be a shape. A round mirror in the entrance might find an echo in a generous platter on a sideboard. Leave some space around each piece. A clear surface makes the curve easier to see and gives you somewhere to put the flowers a guest has brought.",
         "Choose one corner to finish first. Take a photograph of it, live with it for a week and note what you reach for. The changes you make after that week are likely to be the ones that last.",
-        "If you are exploring home décor in Jamshedpur, bring that photograph or a favourite piece of cloth to NIVAS by MB Furnishing, 199 Bistupur Market. Spend a little time with the sofa fabrics, bedding and tableware. Start with the room everyone comes back to.",
+        `If you are exploring home décor in Jamshedpur, bring that photograph or a favourite piece of cloth to NIVAS by MB Furnishing, ${siteConfig.location.street}. Spend a little time with the sofa fabrics, bedding and tableware. Start with the room everyone comes back to.`,
       ],
       collection: "decor",
     },

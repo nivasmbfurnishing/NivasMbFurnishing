@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site-config";
 import type { Story } from "@/data/journal";
 
 export const blinds: Story = {
@@ -17,7 +18,7 @@ export const blinds: Story = {
     alt: "Tailored window blinds filtering warm afternoon sunlight across a calm living room",
   },
   photoNote:
-    "Editorial photography illustrates blind and sheer combinations available to explore at 199 Bistupur Market, Jamshedpur.",
+    `Editorial photography illustrates blind and sheer combinations available to explore at ${siteConfig.location.street}, Jamshedpur.`,
   chapters: [
     {
       heading: "Roller, zebra or Roman blinds: where each belongs",
@@ -54,7 +55,7 @@ export const blinds: Story = {
       heading: "Measure the recess and check hardware clearances early",
       paragraphs: [
         "If you are renovating a home in Jamshedpur, plan your pelmet depth and electrical points before false-ceiling work closes up. A recessed ceiling track with a concealed power point for motorised curtains or blinds leaves zero visible wires and lets fabric glide smoothly from wall to wall.",
-        "Bring your window widths, drop heights and a quick phone video of the room to NIVAS by MB Furnishing at 199 Bistupur Market. We’ll help you compare daylight openness factors, blackout linings and motorised track options side by side.",
+        `Bring your window widths, drop heights and a quick phone video of the room to NIVAS by MB Furnishing at ${siteConfig.location.street}. We’ll help you compare daylight openness factors, blackout linings and motorised track options side by side.`,
       ],
       spread: {
         photos: ["curtains", "silk"],

@@ -1,11 +1,11 @@
 export const collections = [
   {
-    id: "curtains", title: "Curtains & Drapes",
+    id: "curtains", href: "/curtains-jamshedpur", title: "Curtains & Drapes",
     alt: "Sunlight filtering through sheer curtains and full-length caramel drapes",
     detail: "Layer a light sheer behind a heavier drape to soften the afternoon sun and draw the room in at dusk.",
   },
   {
-    id: "upholstery", title: "Upholstery & Sofa Fabrics",
+    id: "upholstery", href: "/sofa-fabric-jamshedpur", title: "Upholstery & Sofa Fabrics",
     alt: "A striped throw over the piped arm of an olive upholstered sofa",
     detail: "See how the grain of a weave follows the curve of an armchair. Compare sofa fabrics by colour, texture and feel.",
   },
@@ -15,7 +15,7 @@ export const collections = [
     detail: "Start with a favourite bedsheet. Pick up one colour in a comforter, or fold a contrasting blanket across the foot of the bed.",
   },
   {
-    id: "mattresses", title: "Mattresses",
+    id: "mattresses", href: "/mattresses-jamshedpur", title: "Mattresses",
     alt: "A cream quilted mattress on a linen-covered bed base",
     detail: "Firmness is personal. Take time in the showroom to compare the support of different mattresses in your usual sleeping position.",
   },
@@ -25,7 +25,7 @@ export const collections = [
     detail: "Pair a generous printed cushion with a smaller one in a plain weave. A change of covers can give a familiar sofa a different character.",
   },
   {
-    id: "blinds", title: "Blinds & Window Solutions",
+    id: "blinds", href: "/blinds-jamshedpur", title: "Blinds & Window Solutions",
     alt: "A folded fabric blind above a wooden desk overlooking the garden",
     detail: "Bring a photograph of your window. Explore how a fabric blind or the alternating bands of a zebra blind can balance daylight and privacy.",
   },
@@ -40,7 +40,7 @@ export const collections = [
     detail: "Choose a single vase for a quiet corner, or bring candles, small sculptures and flowers together on a console.",
   },
   {
-    id: "flooring", title: "Wooden Flooring",
+    id: "flooring", href: "/wooden-flooring-jamshedpur", title: "Wooden Flooring",
     alt: "Sunlight across honey-toned herringbone flooring beside a linen armchair",
     detail: "Ask NIVAS about available Mikasa engineered wood finishes from Beautiful Homes by Asian Paints.",
   },

@@ -14,7 +14,7 @@ export function SequencePhotos({ photos, index, wide = false }: {
       {photos.map(({ id, alt }, i) => (
         <Image key={id} fill src={"/images/" + id + ".webp"} alt={alt}
           unoptimized={wide}
-          sizes={wide ? undefined : "(max-width: 720px) 120vw, 70vw"}
+          sizes={wide ? undefined : "auto, (max-width: 720px) 88vw, (max-width: 1700px) 46vw, 790px"}
           aria-hidden={i !== index} data-current={i === current} />
       ))}
     </div>

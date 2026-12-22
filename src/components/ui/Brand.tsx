@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site-config";
 export function Logo() {
   return (
     <Image src="/brand/nivas-logo-transparent.webp" alt={siteConfig.brandName}
-      width={951} height={697} className="logo" loading="eager" unoptimized />
+      width={951} height={697} className="logo" unoptimized />
   );
 }
 

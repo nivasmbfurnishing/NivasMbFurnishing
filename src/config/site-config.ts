@@ -3,6 +3,10 @@ const phone = "+919110063167";
 export const siteConfig = {
   brandName: "NIVAS by MB Furnishing",
   shortBrandName: "NIVAS",
+  alternateName: "NIVAS by M B Furnishing",
+  geo: { latitude: 22.7928218, longitude: 86.1847978 },
+  hours: { opens: "08:00", closes: "21:00" },
+  homeModified: "2026-12-22",
   legacyBrand: "MB Furnishing",
   siteUrl: "https://www.nivasbymbfurnishing.com",
   instagramUrl: "https://www.instagram.com/nivas.mbfurnishing/",
@@ -13,7 +17,7 @@ export const siteConfig = {
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=NIVAS+by+M+B+Furnishing%2C+Bistupur%2C+Jamshedpur&destination_place_id=ChIJzX8AXLDj9TkRwvQj32KYEAc",
   mapEmbedUrl: "https://www.google.com/maps?q=NIVAS+by+M+B+Furnishing%2C+Bistupur+Market%2C+Jamshedpur%2C+Jharkhand+831001&output=embed&z=17&hl=en",
   location: {
-    street: "199, Bistupur Market",
+    street: "199, Bistupur Market, Bistupur",
     city: "Jamshedpur",
     state: "Jharkhand",
     postalCode: "831001",

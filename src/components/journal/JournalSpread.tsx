@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { formatDate, stats, stories, storyPath, storyTitle, type Story } from "@/data/journal";
 
-export function StoryPreview({ story, lead = false, index = false }: { story: Story; lead?: boolean; index?: boolean }) {
+export function StoryPreview({ story, index = false }: { story: Story; index?: boolean }) {
   const Heading = index ? "h2" : "h3";
   return (
     <Link className="story-preview" href={storyPath(story)} aria-label={storyTitle(story)}>
       <div className="story-cover">
         <Image src={"/images/" + story.cover.id + ".webp"} alt={story.cover.alt} fill
-          sizes="(max-width:720px) 90vw, (max-width:1850px) 49vw, 940px" loading={lead ? "eager" : "lazy"} />
+          sizes="auto, (max-width:720px) 88vw, (max-width:1850px) 49vw, 940px" loading="lazy" />
         <span><ArrowUpRight /></span>
       </div>
       <div className="story-meta">
@@ -42,9 +42,9 @@ export function JournalSpread({ index = false }: { index?: boolean }) {
         )}
       </div>
       <div className="journal-stories">
-        {entries.map((story, i) => (
+        {entries.map((story) => (
           <article key={story.slug}>
-            <StoryPreview story={story} lead={index && i === 0} index={index} />
+            <StoryPreview story={story} index={index} />
             {index && <time dateTime={story.published}>{formatDate(story.published)}</time>}
           </article>
         ))}

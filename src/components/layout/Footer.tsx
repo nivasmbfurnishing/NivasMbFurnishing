@@ -29,11 +29,12 @@ export function Footer() {
           </nav>
           <nav aria-label="Collections">
             <h2>Collections</h2>
-            {collections.map(({ id, title }) => <Link key={id} href={"/#collection-" + id}>{title}</Link>)}
+            {collections.map(({ id, title, href }) => <Link key={id} href={href ?? "/#collection-" + id}>{title}</Link>)}
           </nav>
           <div className="footer-visit">
             <h2>Visit the showroom</h2>
             <Address />
+            <p>Daily {siteConfig.hours.opens}–{siteConfig.hours.closes}</p>
             <ContactLink to="phone"><Phone />{siteConfig.displayPhone}</ContactLink>
             <ContactLink to="maps"><MapPin />Get directions</ContactLink>
             <Link href="/#enquiry">Make an enquiry <ArrowUpRight /></Link>

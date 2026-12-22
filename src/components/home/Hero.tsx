@@ -53,11 +53,11 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-copy">
-        <p className="eyebrow hero-kicker">Home Furnishings &amp; Décor</p>
-        <h1>
+        <h1 className="eyebrow hero-kicker">Home Furnishing Store in Bistupur, Jamshedpur</h1>
+        <p className="hero-title">
           <span><span>The Art of</span></span>{" "}
           <span><em>Beautiful Living.</em></span>
-        </h1>
+        </p>
         <p className="hero-intro">Thoughtfully curated furnishings, timeless textures and exquisite details that turn everyday spaces into extraordinary homes.</p>
         <div className="actions">
           <motion.a className="button" href="#collections" whileTap={reduced ? undefined : { scale: 0.98 }}>

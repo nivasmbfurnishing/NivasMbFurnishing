@@ -19,7 +19,7 @@ export function Header() {
   const [compact, setCompact] = useState(false);
   const [section, setSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
-  const active = path === "/" ? section : "journal";
+  const active = path === "/" ? section : path.startsWith("/journal") ? "journal" : "collections";
 
   function handleHomeClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
     if (path === "/" && (href === "/#home" || href === "/")) {

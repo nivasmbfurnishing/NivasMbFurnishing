@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JournalSpread } from "@/components/journal/JournalSpread";
 import { siteConfig } from "@/config/site-config";
+import { breadcrumbs } from "@/lib/structured-data";
 import { stories, storyPath, storyTitle } from "@/data/journal";
 
 const title = "The NIVAS Journal | Stories for Beautiful Living";
@@ -27,7 +28,7 @@ export default function JournalPage() {
   };
   return (
     <main id="main" className="journal-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(journal).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([journal, breadcrumbs([{ name: "Journal", path: "/journal" }])]).replace(/</g, "\\u003c") }} />
       <JournalSpread index />
     </main>
   );

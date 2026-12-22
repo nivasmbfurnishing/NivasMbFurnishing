@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site-config";
 import type { Story } from "@/data/journal";
 
 export const bedsheetsBistupur: Story = {
@@ -17,13 +18,13 @@ export const bedsheetsBistupur: Story = {
     alt: "A sunlit bedroom dressed with breathable cotton bedsheets, layered pillows and soft drapes",
   },
   photoNote:
-    "Explore our full range of cotton bedsheets, curtains, mattresses and home décor at 199 Bistupur Market, Jamshedpur.",
+    `Explore our full range of cotton bedsheets, curtains, mattresses and home décor at ${siteConfig.location.street}, Jamshedpur.`,
   chapters: [
     {
       heading: "What separates a complete home furnishing showroom from a cloth shop",
       paragraphs: [
         "Many local shops stock either ready-made bedsheets or a handful of curtain catalogues, forcing you to visit four different streets across Jamshedpur just to coordinate one room. The best home furnishing shop brings curtains, upholstery, bedsheets, mattresses, blinds, wooden flooring and tableware under one roof.",
-        "That legacy is why MB Furnishing grew into NIVAS by MB Furnishing at 199 Bistupur Market—one of Jharkhand’s largest home furnishing showrooms. Instead of guessing whether a bedsheet shade will clash with your bedroom drapes, you can hold both fabrics side by side in natural daylight.",
+        `That legacy is why MB Furnishing grew into NIVAS by MB Furnishing at ${siteConfig.location.street}—one of Jharkhand’s largest home furnishing showrooms. Instead of guessing whether a bedsheet shade will clash with your bedroom drapes, you can hold both fabrics side by side in natural daylight.`,
       ],
       collection: "bedding",
       quote:

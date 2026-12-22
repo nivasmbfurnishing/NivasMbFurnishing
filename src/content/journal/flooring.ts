@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site-config";
 import type { Story } from "@/data/journal";
 
 export const flooring: Story = {
@@ -7,7 +8,7 @@ export const flooring: Story = {
   subtitle: "Choosing Durable Floors for Homes & Apartments Across Jharkhand",
   seoTitle: "Wooden Flooring in Jamshedpur & Jharkhand | NIVAS",
   description:
-    "Compare laminate, waterproof SPC and engineered wooden flooring for homes in Bistupur, Jamshedpur and Jharkhand. Visit NIVAS at 199 Bistupur Market.",
+    `Compare laminate, waterproof SPC and engineered wooden flooring for homes in Bistupur, Jamshedpur and Jharkhand. Visit NIVAS at ${siteConfig.location.street}.`,
   published: "2026-12-22",
   modified: "2026-12-22",
   intro:
@@ -17,7 +18,7 @@ export const flooring: Story = {
     alt: "Warm oak-toned wooden flooring planks beside a linen armchair and sunlit drapery",
   },
   photoNote:
-    "Flooring planks, underlayments and matching soft-furnishing samples can be compared in person at 199 Bistupur Market, Jamshedpur.",
+    `Flooring planks, underlayments and matching soft-furnishing samples can be compared in person at ${siteConfig.location.street}, Jamshedpur.`,
   chapters: [
     {
       heading: "Laminate, SPC or engineered wood: what works in Jharkhand’s climate?",
@@ -52,7 +53,7 @@ export const flooring: Story = {
       heading: "Why matching wooden flooring inside a furnishing showroom saves mistakes",
       paragraphs: [
         "Most timber and hardware shops only show flooring planks under harsh white tube lights. Take those same honey-oak or smoked-walnut planks home and they can clash unexpectedly with your curtain lining or sofa upholstery.",
-        "At NIVAS by MB Furnishing at 199 Bistupur Market, Jamshedpur, you can lay wooden flooring samples directly next to curtain sheers, sofa fabrics and bedside rugs by the front windows. Seeing floor, fabric and daylight together takes the guesswork out of furnishing a new flat or renovating a family home in Jharkhand.",
+        `At NIVAS by MB Furnishing at ${siteConfig.location.street}, Jamshedpur, you can lay wooden flooring samples directly next to curtain sheers, sofa fabrics and bedside rugs by the front windows. Seeing floor, fabric and daylight together takes the guesswork out of furnishing a new flat or renovating a family home in Jharkhand.`,
       ],
       collection: "curtains",
     },

@@ -53,6 +53,11 @@ export function Collections() {
               <span className="folio">0{index + 1} / 0{collections.length}</span>
               <div key={item.id}>
                 <p><span className="sr-only">{item.title}. </span>{item.detail}</p>
+                {collections.filter(category => category.href).map(category => (
+                  <div key={category.id} hidden={category.id !== item.id}>
+                    <a className="ink-link" href={category.href}>Explore {category.title} <ArrowUpRight /></a>
+                  </div>
+                ))}
                 {flooring && (
                   <div className="flooring-options" role="group" aria-label="Preview a flooring pattern">
                     <button type="button" aria-pressed={!planks} onClick={() => setPlanks(false)}>Herringbone</button>

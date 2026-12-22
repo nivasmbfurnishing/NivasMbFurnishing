@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site-config";
 import type { Story } from "@/data/journal";
 
 export const upholstery: Story = {
@@ -24,7 +25,7 @@ export const upholstery: Story = {
       paragraphs: [
         "For years, living rooms leaned toward cool greys and slick, synthetic microfibres that looked crisp in a photograph but felt clinical to sit on. Today, Indian homes are moving decisively toward warm minimalism—rooms anchored by oatmeal, sand, warm taupe, olive and terracotta rather than stark monochrome.",
         "When the palette softens, texture does the work. A flat, shiny cloth on a large three-seater quickly looks tired, whereas a matte basket-weave, a brushed chenille or a slubbed cotton-linen blend catches afternoon light across the cushions and ages with quiet character.",
-        "Before choosing a colour from a swatch book at 199 Bistupur Market, hold the upholstery sample horizontally over your hand rather than upright. A sofa seat sits flat under ceiling lights and window glare, so a fabric’s true shade is always the one you see looking down at it.",
+        `Before choosing a colour from a swatch book at ${siteConfig.location.street}, hold the upholstery sample horizontally over your hand rather than upright. A sofa seat sits flat under ceiling lights and window glare, so a fabric’s true shade is always the one you see looking down at it.`,
       ],
       collection: "upholstery",
       quote:

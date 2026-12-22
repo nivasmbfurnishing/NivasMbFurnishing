@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site-config";
 import type { Story } from "@/data/journal";
 
 export const bistupur: Story = {
@@ -6,13 +7,13 @@ export const bistupur: Story = {
   title: "Inside NIVAS in Bistupur, Jamshedpur",
   subtitle: "A Visit to One of Jharkhand’s Largest Home Furnishing Stores",
   seoTitle: "NIVAS Home Furnishing Store in Bistupur, Jamshedpur",
-  description: "Visit NIVAS by MB Furnishing at 199 Bistupur Market, Jamshedpur. Explore curtains, sofa fabrics, bedding and décor in one of Jharkhand’s largest furnishing showrooms.",
+  description: `Visit NIVAS by MB Furnishing at ${siteConfig.location.street}, Jamshedpur. Explore curtains, sofa fabrics, bedding and décor in one of Jharkhand’s largest furnishing showrooms.`,
   published: "2026-12-20",
-  modified: "2026-12-20",
+  modified: "2026-12-22",
   intro: "What would you take to a large furnishing showroom? We’d bring something small. A cushion cover from a favourite chair can help you find your way through an entire room’s worth of choices.",
   cover: {
     id: "showroom/bistupur",
-    alt: "The curved NIVAS storefront beneath the trees at 199 Bistupur Market, Jamshedpur",
+    alt: `The curved NIVAS storefront beneath the trees at ${siteConfig.location.street}, Jamshedpur`,
   },
   photoNote: "The photographs in this story show our Bistupur storefront and showroom. Displays and availability change throughout the year.",
   source: {
@@ -23,7 +24,7 @@ export const bistupur: Story = {
     {
       heading: "A bigger home for MB Furnishing",
       paragraphs: [
-        "Look up as you approach 199 Bistupur Market. Above the glass entrance, the red NIVAS emblem sits high on a curved façade. Through the windows you can see the smaller things first. A row of glasses catches the light. A cluster of pink flowers spills over the rim of a vase.",
+        `Look up as you approach ${siteConfig.location.street}. Above the glass entrance, the red NIVAS emblem sits high on a curved façade. Through the windows you can see the smaller things first. A row of glasses catches the light. A cluster of pink flowers spills over the rim of a vase.`,
         "NIVAS by MB Furnishing opened here in Jamshedpur on 6 November 2024. Hansa Shah inaugurated the new showroom. In its coverage the following morning, The Avenue Mail described the store as one of the largest of its kind in Jharkhand.",
         "For the Shah family, opening NIVAS was a way to bring a wider selection of home furnishings to Jamshedpur. Today, a visit can take you from curtain fabrics and blinds to upholstery, mattresses, bed linen, crockery and home décor.",
         "There’s a good spot to get your bearings just inside the front windows. Two ochre chairs sit on either side of a white table. Look past the shelves of vases and you can still see the shopfronts across Bistupur Market. Here, with the street in view, you can do something that’s surprisingly hard to do with a catalogue.",
@@ -87,7 +88,7 @@ export const bistupur: Story = {
     {
       heading: "Find us in Bistupur Market",
       paragraphs: [
-        "NIVAS by MB Furnishing is at 199 Bistupur Market, Jamshedpur, Jharkhand 831001. Look for the red emblem above the curved frontage. If you’re travelling across town for a particular fabric, pattern or mattress size, call or send us a photograph on WhatsApp before you leave so we can check availability.",
+        `NIVAS by MB Furnishing is at ${siteConfig.location.street}, Jamshedpur, Jharkhand 831001. Look for the red emblem above the curved frontage. If you’re travelling across town for a particular fabric, pattern or mattress size, call or send us a photograph on WhatsApp before you leave so we can check availability.`,
         "For a first visit, a photograph taken from the doorway is especially helpful. It shows how much of the window you see from the dining table, where the sofa ends and which colours you already live with. Bring rough measurements and a sense of what you’d like to spend.",
         "Then bring the one thing you’d miss if the room were empty. If it’s a chair, a photograph will do. If it’s a cushion, we’d love to see the cloth.",
       ],

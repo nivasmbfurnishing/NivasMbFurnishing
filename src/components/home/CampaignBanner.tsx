@@ -9,7 +9,7 @@ export function CampaignBanner() {
   return (
     <section id="campaign" data-nav="home" className="campaign" aria-labelledby="campaign-title">
       <div className="campaign-art">
-        <Image src={campaign.image} alt={campaign.alt} fill sizes="(max-width: 720px) 170vw, 100vw" />
+        <Image src={campaign.image} alt={campaign.alt} fill sizes="auto, 100vw" />
       </div>
       <div className="campaign-frame" aria-hidden="true" />
       <div className="campaign-copy">

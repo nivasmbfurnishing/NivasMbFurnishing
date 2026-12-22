@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { StoryPreview } from "@/components/journal/JournalSpread";
 import { siteConfig } from "@/config/site-config";
 import { collections } from "@/data/collections";
-import { findPhoto, formatDate, stats, stories, storyPath, storyTitle } from "@/data/journal";
+import { findPhoto, formatDate, stats, stories, storyPath, storySeparator, storyTitle } from "@/data/journal";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -95,7 +95,7 @@ async function ArticleBody({ params }: Params) {
             <Link href="/#home">Home</Link><span>/</span><Link href="/journal">Journal</Link><span>/</span>
             <span aria-current="page">{story.category}</span>
           </nav>
-          <h1>{story.title}<span className="sr-only">: </span><em>{story.subtitle}</em></h1>
+          <h1>{story.title}<span className="sr-only">{storySeparator(story)}</span><em>{story.subtitle}</em></h1>
           <p>{story.intro}</p>
           <div className="story-meta">
             <span>{brandName}</span><i />
@@ -104,7 +104,7 @@ async function ArticleBody({ params }: Params) {
           </div>
         </header>
         <div className="feature-cover">
-          <Image src={"/images/" + story.cover.id + ".webp"} alt={story.cover.alt} fill sizes="100vw" fetchPriority="high" loading="eager" />
+          <Image src={"/images/" + story.cover.id + ".webp"} alt={story.cover.alt} fill sizes="100vw" />
         </div>
         <div className="feature-content">
           {story.chapters.map(({ heading, paragraphs, quote, spread, collection }, i) => {
@@ -115,7 +115,7 @@ async function ArticleBody({ params }: Params) {
                   <h2><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{heading}</h2>
                   {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   {category && (
-                    <Link className="ink-link" href={"/#collection-" + category.id}>Explore {category.title} <ArrowUpRight /></Link>
+                    <Link className="ink-link" href={category.href ?? "/#collection-" + category.id}>Explore {category.title} <ArrowUpRight /></Link>
                   )}
                 </div>
                 {quote && <aside className="pull-quote">{quote}</aside>}
@@ -125,7 +125,7 @@ async function ArticleBody({ params }: Params) {
                       {spread.photos.map(findPhoto).map((photo) => (
                         <div key={photo.id}>
                           <Image src={"/images/" + photo.id + ".webp"} alt={photo.alt} fill
-                            sizes={spread.photos.length === 1 ? "(max-width: 1320px) 92vw, 1200px" : "(max-width: 1320px) 46vw, 580px"} />
+                            sizes={spread.photos.length === 1 ? "auto, min(92vw, 1190px)" : spread.photos.length === 2 ? "auto, min(46vw, 590px)" : "auto, min(30vw, 390px)"} />
                         </div>
                       ))}
                     </div>

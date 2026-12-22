@@ -44,7 +44,7 @@ dialog::backdrop { background: #1a0e0ae0; }
 .skip:focus { top: 18px; }
 .wrap { width: min(100% - 2 * var(--margin), 1630px); margin-inline: auto; }
 .space { padding-block: clamp(86px, 9.3vw, 180px); }
-h1, h2 { font-family: var(--display); font-weight: 400; }
+h1, h2, .hero-title { font-family: var(--display); font-weight: 400; }
 h2 { font-size: clamp(49px, 5.55vw, 110px); line-height: 1.02; letter-spacing: -.032em; }
 h2 em { color: var(--burgundy); }
 .prose { color: var(--muted); line-height: 1.8; font-size: clamp(15px, 1.16vw, 19px); max-width: 45ch; }
@@ -150,7 +150,7 @@ h2 em { color: var(--burgundy); }
     animation: draw-line .74s var(--ease) .28s both;
   }
   .hero-copy > *, .hero-foot { animation: welcome .72s var(--ease) 1.71s backwards; }
-  .hero-copy h1 { animation-delay: 1.77s; }
+  .hero-copy .hero-title { animation-delay: 1.77s; }
   .hero-copy .hero-intro { animation-delay: 1.85s; }
   .hero-copy .actions, .hero-foot { animation-delay: 1.93s; }
   html:has(:target) :is(.hero-copy > *, .hero-foot) { animation-delay: -1s; }
@@ -243,10 +243,10 @@ html:has(.viewer[open]) .sound i { animation-play-state: paused; }
 }
 .hero-kicker { color: #fae7d1; margin-bottom: clamp(18px, 1.7vw, 36px); }
 .hero-kicker::before { background: var(--coral); width: 56px; }
-h1 { font-size: clamp(90px, min(8.95vw, 15svh), 183px); line-height: .97; letter-spacing: -.033em; margin-left: -.028em; }
-h1 > span { display: block; }
-h1 > span > * { display: block; }
-h1 em { letter-spacing: -.035em; word-spacing: .035em; }
+.hero-title { font-size: clamp(90px, min(8.95vw, 15svh), 183px); line-height: .97; letter-spacing: -.033em; margin-left: -.028em; }
+.hero-title > span { display: block; }
+.hero-title > span > * { display: block; }
+.hero-title em { letter-spacing: -.035em; word-spacing: .035em; }
 .hero-intro { margin: clamp(25px, 2vw, 39px) 0 clamp(30px, 2.6vw, 52px); font-size: clamp(16px, 1.23vw, 22px); line-height: 1.66; font-weight: 400; max-width: 46ch; text-wrap: pretty; }
 .hero .ink-link, .rooms .ink-link { color: var(--ivory); }
 .hero-foot { position: absolute; bottom: clamp(28px, 4.6svh, 60px); left: var(--edge); right: var(--edge); display: flex; justify-content: flex-end; align-items: center; }
@@ -280,7 +280,7 @@ h1 em { letter-spacing: -.035em; word-spacing: .035em; }
   .desktop-nav { display: none; }
   .menu-button { display: grid; gap: 7px; width: 44px; height: 44px; place-content: center; margin-right: -7px; }
   .menu-button span { height: 1px; width: 30px; background: white; }
-  h1 { font-size: clamp(74px, 10.6vw, 98px); }
+  .hero-title { font-size: clamp(74px, 10.6vw, 98px); }
   .hero-view img { object-position: 62% 50%; }
   .hero { padding-inline: var(--edge); }
 }
@@ -306,7 +306,7 @@ h1 em { letter-spacing: -.035em; word-spacing: .035em; }
   .space { padding-block: 72px; }
   h2 { font-size: clamp(40px, 11.5vw, 66px); }
   .hero { padding-top: 140px; min-height: 100svh; padding-bottom: max(105px, 13svh); }
-  h1 { font-size: 14.15vw; line-height: 1; }
+  .hero-title { font-size: 14.15vw; line-height: 1; }
   .hero-intro { font-size: clamp(14px, 3.8vw, 16px); line-height: 1.55; max-width: 40ch; margin: 19px 0 23px; }
   .actions { gap: 14px; }
   .button { padding: 0 18px; min-height: 50px; gap: 15px; font-size: 10px; }

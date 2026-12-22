@@ -50,5 +50,6 @@ export const formatDate = (date: string) => new Intl.DateTimeFormat("en-IN", {
   day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata",
 }).format(new Date(date));
 
-export const storyTitle = (story: Story) => story.title + ": " + story.subtitle;
+export const storySeparator = (story: Story) => /[?!.]$/.test(story.title) ? " " : ": ";
+export const storyTitle = (story: Story) => story.title + storySeparator(story) + story.subtitle;
 export const storyPath = (story: Story) => "/journal/" + story.slug;

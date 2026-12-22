@@ -116,3 +116,9 @@
   .feature-spread figcaption { text-align: left; font-size: 13px; }
 }
 @media (max-width: 640px) { .journal-page { --mast-height: 68px; } }
+
+.collection-faq div + div { margin-top: 1.4rem; }
+.collection-faq dt { font-weight: 600; margin-bottom: .35rem; }
+.collection-faq dd { line-height: 1.65; }
+.collection-links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 1.5rem; }
+.collection-links .ink-link { margin-top: 0; }
