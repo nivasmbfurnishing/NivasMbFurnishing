@@ -51,7 +51,7 @@ export function ScrollMotion() {
           y: 30, opacity: 0, stagger: 0.09, duration: 0.85, ease: "power2.out",
           scrollTrigger: entrance(".story-copy"),
         });
-        gsap.from(".explorer h2", { y: 26, duration: 0.85, scrollTrigger: entrance(".explorer") });
+        gsap.from(".catalogue h2", { y: 26, duration: 0.85, scrollTrigger: entrance(".catalogue") });
         gsap.fromTo(".swatches img", { yPercent: -6 }, {
           yPercent: 6, ease: "none",
           scrollTrigger: { trigger: ".swatches", start: "top bottom", end: "bottom top", scrub: true },

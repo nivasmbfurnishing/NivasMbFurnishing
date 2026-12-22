@@ -11,14 +11,15 @@ const destinations = {
   maps: { href: siteConfig.mapsUrl, event: "maps_directions_click" },
 } as const;
 
-export function ContactLink({ to, className, children }: {
+export function ContactLink({ to, className, children, message }: {
   to: keyof typeof destinations;
   className?: string;
   children: ReactNode;
+  message?: string;
 }) {
   const { href, event } = destinations[to];
   return (
-    <a href={href} className={className}
+    <a href={to === "whatsapp" && message ? href + "?text=" + encodeURIComponent(message) : href} className={className}
       target={to === "phone" ? undefined : "_blank"} rel="noopener noreferrer"
       onClick={() => trackGtmEvent(event)}>
       {children}

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { rooms } from "@/data/collections";
+import { collections, rooms } from "@/data/collections";
 import { useReducedMotion } from "@/components/useReducedMotion";
 import { useSwipe } from "@/components/ui/useSwipe";
 import { useScrollSequence } from "@/components/ui/useScrollSequence";
@@ -24,7 +24,7 @@ export function LifestyleGallery() {
         <div className="wrap">
           <p className="eyebrow">Interior inspiration</p>
           <h2>Every Space,<br /><em>A Story.</em></h2>
-          <a className="ink-link" href={"#collection-" + room.category}>
+          <a className="ink-link" href={collections.find(item => item.id === room.category)?.href ?? "/collections"}>
             <span key={room.id}>{room.link}</span> <ArrowUpRight />
           </a>
           <div className="room-options">

@@ -6,7 +6,6 @@
   --intervals: 3;
   position: relative;
 }
-.sequence.collections { background: var(--linen); }
 .step-target { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .sequence::after { content: ""; display: block; height: calc(var(--intervals) * var(--step)); }
 .sequence-frame { position: relative; min-height: var(--frame); display: grid; align-items: center; }
@@ -20,45 +19,11 @@
   transition: opacity .54s ease-in-out, transform 1.15s var(--ease);
 }
 .sequence-photos img[data-current=true] { opacity: 1; transform: scale(1); z-index: 1; }
-.folio, .room-options span, .collection-list span, .reel-time {
+.room-options span, .reel-time {
   font: 500 11px/1.4 var(--font-dm-sans), sans-serif;
   font-variant-numeric: tabular-nums; letter-spacing: .12em;
 }
-.explorer {
-  display: grid; grid-template-columns: 44% 1fr; gap: 7%; align-items: stretch;
-  height: clamp(414px, calc(var(--frame) - 11svh), 980px);
-  max-width: min(1610px, 166svh);
-}
-.collection-copy, .collection-figure { display: flex; flex-direction: column; min-width: 0; }
-.collection-copy .eyebrow { margin-bottom: clamp(8px, 1.8svh, 26px); }
-.explorer h2 { font-size: min(5.1vw, 7.8svh, 100px); line-height: .99; margin-bottom: clamp(18px, 3svh, 52px); }
-.collection-list { flex: 1; display: grid; grid-auto-rows: 1fr; border-top: var(--hairline); }
-.collection-list button {
-  position: relative; display: flex; align-items: center; gap: 1.45vw; text-align: left;
-  font: 400 min(2.35vw, 3.6svh, 46px)/1.1 var(--display); border-bottom: var(--hairline);
-  transition: padding .42s var(--ease), color .35s;
-}
-.collection-list button::after {
-  content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px;
-  background: var(--burgundy); transform: scaleX(0); transform-origin: left; transition: transform .65s var(--ease);
-}
-.collection-list [aria-pressed=true]::after { transform: scaleX(1); }
-.collection-list span { color: var(--muted); }
-.collection-list button svg { margin-left: auto; opacity: 0; transform: translate(-6px,5px); transition: .4s; width: 22px; height: 22px; }
-.collection-list [aria-pressed=true] { color: var(--burgundy); padding-left: 10px; }
-.collection-list [aria-pressed=true] svg { opacity: 1; transform: none; }
-.collection-mobile { display: none; }
-.collection-figure .sequence-photos { flex: 1; min-height: 0; position: relative; }
-.collection-figure figcaption {
-  display: grid; grid-template-columns: auto 1fr; gap: 1.6vw; color: var(--muted);
-  font-size: clamp(14px, 1.08vw, 18px); line-height: 1.56; margin-top: clamp(14px, 2.3svh, 35px); min-height: 4.68em;
-}
-.folio { color: var(--burgundy); padding-top: .3em; }
-.flooring-options { display: flex; gap: 1.6em; }
-.flooring-options button { min-height: 40px; font-size: .95em; font-weight: 500; }
-.flooring-options button:hover, .flooring-options [aria-pressed=true] { color: var(--burgundy); }
-.flooring-options [aria-pressed=true] { text-decoration: underline; text-underline-offset: .4em; }
-.collection-figure p, .rooms .ink-link span { animation: step-copy .48s var(--ease); }
+.rooms .ink-link span { animation: step-copy .48s var(--ease); }
 @keyframes step-copy { from { opacity: .2; transform: translateY(5px); } }
 
 .rooms { isolation: isolate; overflow: hidden; background: #392516; color: white; }
@@ -74,25 +39,11 @@
 .room-options i { position: absolute; top: -1px; left: 0; width: 100%; height: 2px; background: var(--coral); }
 .room-options button:hover, .room-options button[aria-pressed=true] { color: #ffd9bb; }
 @media (max-width: 960px) {
-  .explorer { gap: 5%; height: min(70vw, var(--frame) - 7svh); min-height: 410px; }
-  .collection-list button { font-size: min(2.64vw, 3.6svh); }
-  .collection-figure figcaption { display: block; min-height: 6.24em; }
-  .collection-figure .folio { float: left; margin-right: 12px; }
   .room-options span { display: none; }
   .room-options button { font-size: 2.8vw; }
 }
 @media (max-width: 720px) {
   .sequence { --bar: 68px; }
-  .explorer { display: flex; flex-direction: column; height: clamp(430px, var(--frame) - 7svh, 940px); min-height: 0; gap: 14px; }
-  .collection-list { display: none; }
-  .collection-copy .eyebrow { margin-bottom: 1.6svh; }
-  .explorer h2 { font-size: min(11.5vw, 6.2svh); margin-bottom: 2.4svh; }
-  .collection-mobile { display: flex; gap: 12px; align-items: center; }
-  .collection-mobile label { flex: 1; position: relative; min-width: 0; }
-  .collection-mobile label svg { position: absolute; width: 15px; right: 0; top: 13px; pointer-events: none; }
-  .collection-mobile select { font: 400 min(5.25vw, 30px)/1.2 var(--display); color: var(--burgundy); width: 100%; height: 45px; appearance: none; padding-right: 16px; border-bottom: var(--hairline); }
-  .collection-figure { flex: 1; min-height: 0; }
-  .collection-figure figcaption { font-size: 14px; margin-top: 14px; line-height: 1.45; min-height: 5.8em; }
   .rooms .wrap { padding: 10svh 0 4svh; }
   .rooms img { object-position: 65% 50%; }
   .rooms h2 { font-size: min(16vw, 13svh); }
@@ -100,13 +51,3 @@
   .room-options button { padding-block: 16px; font-size: clamp(19px, 5.6vw, 28px); }
 }
 @media (min-width: 641px) and (max-width: 720px) { .sequence { --bar: 78px; } }
-@media (max-height: 630px) and (max-width: 720px) {
-  .collection-copy .eyebrow { display: none; }
-  .explorer { gap: 9px; }
-  .explorer h2 { margin-bottom: 9px; }
-  .collection-figure figcaption { font-size: 13px; min-height: 5.8em; }
-}
-@media (scripting: none) {
-  .explorer { height: auto; padding-block: 48px; }
-  .collection-figure .sequence-photos { min-height: 250px; }
-}

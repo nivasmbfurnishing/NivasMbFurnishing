@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site-config";
+import { collections, collectionImage } from "@/data/collections";
 import { localPages } from "@/content/local-pages";
 import { stories, storyPath } from "@/data/journal";
 
@@ -16,7 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ],
     },
     { url: siteConfig.siteUrl + "/journal", lastModified: stories.map(s => s.modified).sort().at(-1), changeFrequency: "weekly", priority: 0.8 },
-    ...localPages.map(page => ({ url: siteConfig.siteUrl + "/" + page.slug, lastModified: page.modified })),
+    { url: siteConfig.siteUrl + "/collections", lastModified: siteConfig.homeModified },
+    ...collections.map(item => ({
+      url: siteConfig.siteUrl + item.href,
+      lastModified: localPages.find(page => page.id === item.id)?.modified,
+      images: [siteConfig.siteUrl + collectionImage(item)],
+    })),
     ...stories.map((story) => ({
       url: siteConfig.siteUrl + storyPath(story),
       lastModified: story.modified,

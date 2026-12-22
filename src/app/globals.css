@@ -4,6 +4,7 @@
 @import "./social.css";
 @import "./campaign.css";
 @import "./journal.css";
+@import "./catalogue.css";
 
 @theme inline {
   --font-serif: var(--font-instrument), "Times New Roman", serif;
@@ -332,6 +333,5 @@ html:has(.viewer[open]) .sound i { animation-play-state: paused; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }
 @media (scripting: none) {
-  .menu-button, .hero-slider, .arrows, .reel-track, .collection-mobile, .room-options { display: none !important; }
-  .collection-list { display: block !important; pointer-events: none; }
+  .menu-button, .hero-slider, .arrows, .reel-track, .room-options { display: none !important; }
 }

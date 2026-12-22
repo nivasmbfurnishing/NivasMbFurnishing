@@ -1,73 +1,51 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { useState, type CSSProperties } from "react";
-import { collections, flooringPlanks } from "@/data/collections";
-import { Arrows } from "@/components/ui/Arrows";
-import { useSwipe } from "@/components/ui/useSwipe";
-import { useScrollSequence } from "@/components/ui/useScrollSequence";
-import { SequencePhotos } from "@/components/ui/SequencePhotos";
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { collections, collectionImage } from "@/data/collections";
+import { useReducedMotion } from "@/components/useReducedMotion";
 
-const photos = [...collections, flooringPlanks];
+const filters = ["All", "Windows", "Living", "Bedroom", "Walls & Floors", "Dining"];
 
-export function Collections() {
-  const { root, index, choose, setPreview } = useScrollSequence(collections.length);
-  const [planks, setPlanks] = useState(false);
-  const item = collections[index];
-  const flooring = item.id === "flooring";
-  const move = (delta: number) => choose(index + delta);
-  const swipe = useSwipe(move);
-
+export function Collections({ directory = false }: { directory?: boolean }) {
+  const [filter, setFilter] = useState("All");
+  const reduced = useReducedMotion();
+  const visible = collections.filter(item => filter === "All" || item.groups.includes(filter));
+  const Heading = directory ? "h1" : "h2";
   return (
-    <section ref={root} id="collections" data-nav="collections" className="collections sequence"
-      style={{ "--intervals": collections.length - 1 } as CSSProperties}>
-      {collections.map(({ id }, i) => <span aria-hidden="true" key={id} className="step-target" style={{ top: "calc(var(--step) * " + i + ")" }} id={"collection-" + id} />)}
-      <div className="sequence-frame">
-        <div className="wrap explorer">
-          <div className="collection-copy">
-            <p className="eyebrow">Our collections</p>
-            <h2>Curated for Every<br /><em>Corner of Home.</em></h2>
-            <div className="collection-list" onMouseLeave={() => setPreview(null)}>
-              {collections.map(({ title, id }, i) => (
-                <button key={id} type="button" aria-pressed={i === index}
-                  onMouseMove={(e) => { if (e.movementX || e.movementY) setPreview(i); }}
-                  onFocus={(e) => { if (e.target.matches(":focus-visible")) choose(i); }}
-                  onClick={() => choose(i)}>
-                  <span>0{i + 1}</span>{title}<ArrowUpRight />
-                </button>
-              ))}
-            </div>
-            <div className="collection-mobile">
-              <label>
-                <select aria-label="Choose a collection" value={index} onChange={(e) => choose(Number(e.target.value))}>
-                  {collections.map(({ title, id }, i) => <option key={id} value={i}>{title}</option>)}
-                </select>
-                <ChevronDown />
-              </label>
-              <Arrows label="collection" move={move} />
-            </div>
-          </div>
-          <figure className="collection-figure" {...swipe}>
-            <SequencePhotos photos={photos} index={flooring && planks ? collections.length : index} />
-            <figcaption>
-              <span className="folio">0{index + 1} / 0{collections.length}</span>
-              <div key={item.id}>
-                <p><span className="sr-only">{item.title}. </span>{item.detail}</p>
-                {collections.filter(category => category.href).map(category => (
-                  <div key={category.id} hidden={category.id !== item.id}>
-                    <a className="ink-link" href={category.href}>Explore {category.title} <ArrowUpRight /></a>
-                  </div>
-                ))}
-                {flooring && (
-                  <div className="flooring-options" role="group" aria-label="Preview a flooring pattern">
-                    <button type="button" aria-pressed={!planks} onClick={() => setPlanks(false)}>Herringbone</button>
-                    <button type="button" aria-pressed={planks} onClick={() => setPlanks(true)}>Long planks</button>
-                  </div>
-                )}
-              </div>
-            </figcaption>
-          </figure>
+    <section id="collections" className="catalogue" data-nav="collections" aria-labelledby="catalogue-title">
+      <div className="wrap">
+        <header>
+          <Heading id="catalogue-title">Explore Our <em>Collections</em></Heading>
+          <p>Discover the details of beautiful living.</p>
+        </header>
+        <div className="catalogue-filters" role="group" aria-label="Filter collections">
+          {filters.map(name => (
+            <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>
+              {name}
+              {filter === name && <motion.span layoutId="category-underline" transition={{ duration: reduced ? 0 : .35 }} />}
+            </button>
+          ))}
         </div>
+        <p className="sr-only" role="status">{visible.length} collections shown</p>
+        <div className="catalogue-grid" data-count={visible.length}>
+          {visible.map(item => (
+            <motion.div key={item.id} layout={reduced ? false : "position"} transition={{ duration: .42 }}>
+              <Link id={"collection-" + item.id} className="catalogue-tile" href={item.href} prefetch={false}>
+                <Image src={collectionImage(item)} alt={item.alt} fill
+                  sizes="auto, (max-width: 720px) 88vw, (max-width: 1900px) 42vw, 806px" />
+                <span className="tile-caption">
+                  <span>{item.label}</span>
+                  <span className="tile-action">Explore <ArrowUpRight /></span>
+                </span>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+        {!directory && <Link className="ink-link" href="/collections">All collections <ArrowUpRight /></Link>}
       </div>
     </section>
   );

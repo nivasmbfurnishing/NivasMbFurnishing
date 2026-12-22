@@ -2,7 +2,6 @@ export const localPages = [
   {
     "id": "curtains",
     "name": "Curtains",
-    "slug": "curtains-jamshedpur",
     "journal": "how-to-choose-perfect-curtains-for-your-home",
     "related": [
       "blinds",
@@ -50,7 +49,6 @@ export const localPages = [
   {
     "id": "blinds",
     "name": "Blinds",
-    "slug": "blinds-jamshedpur",
     "journal": "motorised-blinds-and-window-styling-guide-indian-homes",
     "related": [
       "curtains",
@@ -98,7 +96,6 @@ export const localPages = [
   {
     "id": "mattresses",
     "name": "Mattresses",
-    "slug": "mattresses-jamshedpur",
     "journal": "best-mattress-and-cotton-bedding-guide-jamshedpur",
     "related": [
       "upholstery",
@@ -146,7 +143,6 @@ export const localPages = [
   {
     "id": "upholstery",
     "name": "Sofa Fabric",
-    "slug": "sofa-fabric-jamshedpur",
     "journal": "best-sofa-fabric-indian-homes-upholstery-guide",
     "related": [
       "curtains",
@@ -194,7 +190,6 @@ export const localPages = [
   {
     "id": "flooring",
     "name": "Wooden Flooring",
-    "slug": "wooden-flooring-jamshedpur",
     "journal": "wooden-flooring-laminate-spc-guide-jamshedpur-jharkhand",
     "related": [
       "upholstery",
@@ -238,5 +233,85 @@ export const localPages = [
         "answer": "Bring a plan, doorway photographs and a sample of nearby cabinetry or fabric to help compare tones."
       }
     ]
-  }
+  },
+  {
+    id: "wallpapers", name: "Designer Wallpapers", modified: "2026-12-22",
+    intro: "Explore designer wallpapers at NIVAS in Bistupur, Jamshedpur. Start with the wall you see from your favourite chair, then compare how a fine weave, a small floral and a sweeping botanical change its proportions.",
+    related: ["curtains", "flooring", "decor"], journal: "timeless-luxury-home-furnishing-ideas",
+    sections: [
+      { heading: "Find the centre of the pattern", text: "Imagine a flowering branch behind a bed. The most interesting part of the drawing can disappear behind the headboard. Mark the height of the furniture on a wall photograph and take it along when you look at a pattern book. Ask to see where a complete repeat begins and ends." },
+      { heading: "Carry one colour into the room", text: "Pick a quieter colour from a leaf or stem for the curtains. A sample held against the wall beside the window will tell you more than two swatches laid flat on a table. Check the pairing again under the lights you use after sunset." },
+      { heading: "Allow for the corners", text: "Record each wall separately, with the position of windows, doors and switches. A return around a corner uses more paper than its width might suggest when the pattern needs to line up. Keep the design reference and batch number together for future repairs." },
+    ],
+    faqs: [
+      { question: "Can I enquire about Sabyasachi wallpapers in Jamshedpur?", answer: "Yes. Send the design name or a reference image to NIVAS on WhatsApp so the team can check the current Nilaya selection." },
+      { question: "Will a bold print work in a small room?", answer: "Try a full repeat at the distance from which you normally see the wall. A large motif with open space around it can feel calmer than a dense small print." },
+      { question: "How do I estimate rolls?", answer: "Bring the height and width of each wall. Roll width, repeat length and the way adjacent drops match all affect the quantity." },
+      { question: "Can I wipe the wallpaper?", answer: "Check the care symbols for the exact design. A textured or natural surface may need different care from a washable finish." },
+    ],
+  },
+  {
+    id: "bedding", name: "Bedsheets & Bedding", modified: "2026-12-22",
+    intro: "Choose bedsheets and bedding at NIVAS in Bistupur, Jamshedpur. Compare the feel of the sheet against your skin first, then build up the bed with a coverlet or a light throw.",
+    related: ["mattresses", "cushions", "curtains"], journal: "best-home-furnishing-shop-bedsheets-bistupur-jamshedpur",
+    sections: [
+      { heading: "Start with the weave", text: "Run the back of your hand over a cotton percale and a sateen. Percale tends to feel crisp, while a sateen weave has a smoother face and catches more light. Look at both folded and open before choosing a pale colour." },
+      { heading: "Leave enough for the turn", text: "Measure across the mattress, down both sides and under the edges where you like to tuck a flat sheet. For a fitted sheet, include your protector or topper in the pocket depth. Keep the pillow dimensions alongside the bed measurements." },
+      { heading: "Let the border show", text: "Fold a printed sheet back over a plain coverlet. A narrow strip of pattern can bring the colours of a room together without covering the whole bed. Check which way a directional motif faces when the sheet is turned down." },
+    ],
+    faqs: [
+      { question: "What comes in a bedsheet set?", answer: "Check the pack for sheet dimensions, pillowcase count and whether the sheet is flat or fitted. Contents vary by design." },
+      { question: "Is thread count enough to compare sheets?", answer: "Compare the fibre, weave and finish as well. Two sheets with similar counts can feel quite different." },
+      { question: "Can I layer a printed quilt over printed sheets?", answer: "Use a small repeat on one layer and a larger pattern on the other. A shared colour keeps the two connected." },
+      { question: "What should I check before washing?", answer: "Look at the care label for wash temperature and drying instructions, especially on embroidered covers." },
+    ],
+  },
+  {
+    id: "tableware", name: "Crockery & Tableware", modified: "2026-12-22",
+    intro: "Explore crockery and tableware at NIVAS in Bistupur, Jamshedpur. Think through a meal you often serve and build the setting around the plates, bowls and serving pieces that actually reach the table.",
+    related: ["decor", "flooring"], journal: "timeless-luxury-home-furnishing-ideas",
+    sections: [
+      { heading: "Make room for the meal", text: "Lay out a dinner plate with the number of small bowls you normally use. Check how much room is left for a glass, cutlery and a shared serving dish. A broad rim looks generous but reduces the usable centre of a plate." },
+      { heading: "Compare whites in daylight", text: "Place a piece of your existing crockery next to a new sample. A warm ivory can look almost yellow beside a cooler porcelain. If the tones are far apart, a contrasting patterned side plate can make the difference look deliberate." },
+      { heading: "Look inside the cupboard", text: "Measure the depth of the shelf and the clear height between shelves. Check the footprint of a stack of bowls, including any projecting handles. Write down the pieces you use every day before comparing the contents of larger sets." },
+    ],
+    faqs: [
+      { question: "How do I choose a dinner set size?", answer: "Count regular diners and the guests you often host. Compare the number of each piece against that total." },
+      { question: "Can gold-rimmed plates go in a microwave?", answer: "Use only pieces explicitly marked microwave-safe by the maker. Check metallic decorations separately." },
+      { question: "How can I mix patterns?", answer: "Repeat the colour of a patterned rim in the napkin or runner and leave a plain layer between busy prints." },
+      { question: "Can I enquire about a matching piece?", answer: "Send NIVAS a photograph of the front, the maker’s mark on the back and the diameter so the team can check." },
+    ],
+  },
+  {
+    id: "cushions", name: "Cushions & Covers", modified: "2026-12-22",
+    intro: "Compare cushion covers, embroidered textures and prints at NIVAS in Bistupur, Jamshedpur. Bring the dimensions of an existing cover and a photograph of your sofa in daylight.",
+    related: ["upholstery", "bedding", "curtains"], journal: "best-sofa-fabric-indian-homes-upholstery-guide",
+    sections: [
+      { heading: "Keep a comfortable seat", text: "Measure from the back cushion to the front edge of your seat. On a shallow sofa, a slim lumbar cushion can leave more space to sit than two deep squares. On a long bench, try a bolster at one end." },
+      { heading: "Set a rhythm", text: "Lay the covers out before filling them. Try a large motif behind a fine stripe and a quiet solid. Step back to the doorway to see whether the colours still read separately. A narrow contrasting pipe can define two similar shades." },
+      { heading: "Choose where the detail goes", text: "Run your hand across any embroidery or beadwork. Save raised decorative details for a cushion you move aside. For the one that stays behind your back, compare flatter weaves and check where the zip closes." },
+    ],
+    faqs: [
+      { question: "How do I measure a cover?", answer: "Remove the insert, lay the cover flat and measure between opposite seams in both directions, excluding decorative flanges." },
+      { question: "How many cushions fit an armchair?", answer: "Start with one small rectangle and sit down. Check the seat depth before adding another." },
+      { question: "Should cushions match curtains?", answer: "A secondary colour from the curtain pattern is often enough to connect the two." },
+      { question: "Can I wash a textured cover?", answer: "Follow the label for the complete cover. Trims, lining and embroidery may have different care requirements from the base cloth." },
+    ],
+  },
+  {
+    id: "decor", name: "Home Décor", modified: "2026-12-22",
+    intro: "Discover home décor at NIVAS in Bistupur, Jamshedpur, from a small sculpture for a bookshelf to a rug that brings a seating area together. Start with one place in your home and measure the space around it.",
+    related: ["tableware", "cushions", "wallpapers"], journal: "nivas-home-furnishing-store-bistupur-jamshedpur",
+    sections: [
+      { heading: "Consider the silhouette", text: "Look at the empty space above a console. A wide, low sculpture can sit under a mirror without breaking the reflection. At the end of a long shelf, a taller vessel can draw the eye towards the window." },
+      { heading: "Choose a finish in context", text: "Place a polished accent near a matte surface and see where the reflection falls. A textured ceramic vase beside a brass object often needs little else. Leave space around handles and delicate edges on a shelf used every day." },
+      { heading: "Mark out a rug", text: "Use paper to mark the corners of a rug on the floor. Check where chair legs land when someone sits down and whether a nearby door can still open. Photograph the outline from the entrance to judge the proportions." },
+    ],
+    faqs: [
+      { question: "How tall should a dining centrepiece be?", answer: "Sit opposite someone and check the sightline across the table. Include the stems as well as the vase in the height." },
+      { question: "Can every vase hold water?", answer: "Confirm the finish and intended use first. Some decorative vessels are designed for dry arrangements." },
+      { question: "What helps when choosing a gift?", answer: "Bring a picture of the recipient’s room and think about where a piece might sit. A small object can suit several spaces." },
+      { question: "How do I ask about a specific display?", answer: "Share a screenshot of the piece with the showroom and ask for its measurements and availability." },
+    ],
+  },
 ];

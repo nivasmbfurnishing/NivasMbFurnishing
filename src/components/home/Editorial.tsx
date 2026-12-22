@@ -9,7 +9,7 @@ export function BrandStory() {
   return (
     <section id="story" data-nav="story" className="story wrap space">
       <figure className="story-photo">
-        <Image src="/images/reading.webp" alt="A cane reading chair with a block-print cushion and a fringed throw beside a sheer curtain"
+        <Image src="/images/reading.webp" alt="Sunlight through sheer curtains beside a cane armchair with a patterned cushion and fringed throw"
           fill sizes="(max-width: 720px) 88vw, 39vw" />
       </figure>
       <div className="story-copy">
@@ -59,7 +59,7 @@ export function Showroom() {
       <div className="show-photos">
         <div><Image src="/images/showroom/interior.webp" alt="Seating and home accessories inside the NIVAS showroom in Bistupur" fill sizes="(max-width: 720px) 45vw, 24vw" /></div>
         <div><Image src="/images/showroom/displays.webp" alt="Vases, flowers and glassware on the NIVAS showroom floor" fill sizes="(max-width: 720px) 45vw, 22vw" /></div>
-        <div><Image src="/images/showroom/bistupur.webp" alt="The NIVAS storefront on the tree-lined street in Bistupur Market" fill sizes="(max-width: 720px) 90vw, 48vw" /></div>
+        <div><Image src="/images/collections/front.webp" alt="NIVAS by MB Furnishing signage and glass frontage in Bistupur Market" fill sizes="(max-width: 720px) 90vw, 48vw" /></div>
       </div>
     </section>
   );

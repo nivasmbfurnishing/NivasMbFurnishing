@@ -1,55 +1,58 @@
 export const collections = [
   {
-    id: "curtains", href: "/curtains-jamshedpur", title: "Curtains & Drapes",
+    id: "curtains", title: "Curtains & Drapes", label: "Curtains", groups: ["Windows"],
+    href: "/curtains-jamshedpur", slug: "curtains",
     alt: "Sunlight filtering through sheer curtains and full-length caramel drapes",
-    detail: "Layer a light sheer behind a heavier drape to soften the afternoon sun and draw the room in at dusk.",
   },
   {
-    id: "upholstery", href: "/sofa-fabric-jamshedpur", title: "Upholstery & Sofa Fabrics",
+    id: "wallpapers", title: "Wallpapers", label: "Wallpapers", groups: ["Walls & Floors"],
+    href: "/collections/wallpapers", slug: "wallpapers", image: "collections/garden",
+    alt: "Ochre leaves and fine branches on a deep teal botanical wallpaper",
+  },
+  {
+    id: "upholstery", title: "Upholstery & Sofa Fabrics", label: "Sofa Fabrics", groups: ["Living"],
+    href: "/sofa-fabric-jamshedpur", slug: "sofa-fabrics",
     alt: "A striped throw over the piped arm of an olive upholstered sofa",
-    detail: "See how the grain of a weave follows the curve of an armchair. Compare sofa fabrics by colour, texture and feel.",
   },
   {
-    id: "bedding", title: "Bedsheets & Bedding",
-    alt: "An embroidered ivory duvet with striped pillows in morning light",
-    detail: "Start with a favourite bedsheet. Pick up one colour in a comforter, or fold a contrasting blanket across the foot of the bed.",
-  },
-  {
-    id: "mattresses", href: "/mattresses-jamshedpur", title: "Mattresses",
-    alt: "A cream quilted mattress on a linen-covered bed base",
-    detail: "Firmness is personal. Take time in the showroom to compare the support of different mattresses in your usual sleeping position.",
-  },
-  {
-    id: "cushions", title: "Cushions & Covers",
-    alt: "Rust floral and velvet cushions layered with a smaller embroidered cover",
-    detail: "Pair a generous printed cushion with a smaller one in a plain weave. A change of covers can give a familiar sofa a different character.",
-  },
-  {
-    id: "blinds", href: "/blinds-jamshedpur", title: "Blinds & Window Solutions",
+    id: "blinds", title: "Blinds & Window Solutions", label: "Blinds", groups: ["Windows"],
+    href: "/blinds-jamshedpur", slug: "blinds",
     alt: "A folded fabric blind above a wooden desk overlooking the garden",
-    detail: "Bring a photograph of your window. Explore how a fabric blind or the alternating bands of a zebra blind can balance daylight and privacy.",
   },
   {
-    id: "tableware", title: "Crockery & Tableware",
-    alt: "Delicate blue floral crockery, a crystal glass and a linen napkin",
-    detail: "Build a place setting around a patterned plate. Bring it together with a simple runner, a napkin and a glass that catches the light.",
+    id: "bedding", title: "Bedsheets & Bedding", label: "Bedding", groups: ["Bedroom"],
+    href: "/collections/bedding", slug: "bedding",
+    alt: "An embroidered ivory duvet with striped pillows in morning light",
   },
   {
-    id: "decor", title: "Home Décor",
-    alt: "A group of sculptural stoneware vessels on a wooden sideboard",
-    detail: "Choose a single vase for a quiet corner, or bring candles, small sculptures and flowers together on a console.",
-  },
-  {
-    id: "flooring", href: "/wooden-flooring-jamshedpur", title: "Wooden Flooring",
+    id: "flooring", title: "Wooden Flooring", label: "Wooden Flooring", groups: ["Walls & Floors"],
+    href: "/wooden-flooring-jamshedpur", slug: "wooden-flooring",
     alt: "Sunlight across honey-toned herringbone flooring beside a linen armchair",
-    detail: "Ask NIVAS about available Mikasa engineered wood finishes from Beautiful Homes by Asian Paints.",
+  },
+  {
+    id: "mattresses", title: "Mattresses", label: "Mattresses", groups: ["Bedroom"],
+    href: "/mattresses-jamshedpur", slug: "mattresses",
+    alt: "A cream quilted mattress on a linen-covered bed base",
+  },
+  {
+    id: "tableware", title: "Crockery & Tableware", label: "Crockery", groups: ["Dining"],
+    href: "/collections/crockery", slug: "crockery",
+    alt: "Delicate blue floral crockery, a crystal glass and a linen napkin",
+  },
+  {
+    id: "cushions", title: "Cushions & Covers", label: "Cushions", groups: ["Living", "Bedroom"],
+    href: "/collections/cushions", slug: "cushions",
+    alt: "Rust floral and velvet cushions layered with a smaller embroidered cover",
+  },
+  {
+    id: "decor", title: "Home Décor", label: "Home Décor", groups: ["Living", "Dining"],
+    href: "/collections/home-decor", slug: "home-decor",
+    alt: "A group of sculptural stoneware vessels on a wooden sideboard",
   },
 ];
 
-export const flooringPlanks = {
-  id: "flooring-planks",
-  alt: "Long walnut-toned floorboards running towards an olive armchair and sheer curtains",
-};
+export type Collection = (typeof collections)[number];
+export const collectionImage = (item: Collection) => "/images/" + (item.image ?? item.id) + ".webp";
 
 export const materials = [
   { id: "linen", title: "Woven linen", alt: "Open strands in a fold of undyed linen" },

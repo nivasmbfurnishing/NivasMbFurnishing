@@ -33,9 +33,9 @@ export const bistupur: Story = {
       spread: {
         photos: [
           { id: "showroom/interior", alt: "Two ochre chairs and a table beside the front windows of the NIVAS showroom" },
-          { id: "showroom/displays", alt: "Glassware, vases and colourful floral arrangements on display inside NIVAS in Bistupur" },
+          { id: "collections/flowers", alt: "Floral arrangements and decorative objects in wooden display shelves at NIVAS" },
         ],
-        caption: "By the front windows in Bistupur, daylight falls across the seating area and the flower and glassware displays.",
+        caption: "By the front windows in Bistupur, daylight falls across the seating area and the shelves of flowers and ornaments.",
       },
     },
     {

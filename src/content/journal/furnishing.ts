@@ -15,6 +15,7 @@ export const furnishing: Story = {
   chapters: [
     {
       heading: "Start with a colour you already own",
+      collection: "wallpapers",
       paragraphs: [
         "Pull the curtains back and look at the largest surfaces in the room. The cream in a Kota stone floor, the honey colour of an old teak cabinet or the grey streak in a marble sill may occupy more of your view than any fabric you are about to buy. One of those colours can give you a starting point.",
         "Lay three possible cushion covers against the cabinet. A cool white might make the wood look almost orange. Unbleached cotton may sit more gently against it. Take the covers across to the sofa, then look back from the doorway. Which one still belongs in the picture?",
