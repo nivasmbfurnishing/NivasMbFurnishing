@@ -42,7 +42,19 @@ export function Footer() {
         </div>
         <div className="colophon">
           <p>© 2026 {siteConfig.brandName}</p>
-          <a href="#main">Back to top <ArrowUp /></a>
+          <div className="colophon-right">
+            <a href="#main">Back to top <ArrowUp /></a>
+            <p className="colophon-credit">
+              Designed and developed by{" "}
+              <a
+                href="https://www.ignitexsolution.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ignitex Solution
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
