@@ -21,12 +21,22 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const active = path === "/" ? section : path.startsWith("/journal") ? "journal" : "collections";
 
-  function handleHomeClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
-    if (path === "/" && (href === "/#home" || href === "/")) {
-      e.preventDefault();
-      dialog.current?.close();
-      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  function navigate(event: { preventDefault(): void }, href: string) {
+    document.documentElement.dataset.navVisited = "true";
+    dialog.current?.close();
+
+    // Next handles route changes. Jump directly when the section is already mounted.
+    const [page, id] = href.split("#");
+    if (page !== path) return;
+    const target = document.getElementById(id || "main");
+    if (!target) return;
+
+    event.preventDefault();
+    const hash = id ? "#" + id : "";
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, "", window.location.pathname + window.location.search + hash);
     }
+    target.scrollIntoView({ behavior: "instant", block: "start" });
   }
 
   useEffect(() => {
@@ -49,7 +59,8 @@ export function Header() {
       if (small !== (y > 48)) setCompact(small = y > 48);
     }
     function measure() {
-      stops = sections.map((s) => ({
+      // Next can retain a hidden Journal page alongside the active homepage.
+      stops = sections.filter(s => s.getClientRects().length > 0).map((s) => ({
         y: s.getBoundingClientRect().top + window.scrollY - window.innerHeight * .35,
         name: s.dataset.nav!,
       })).reverse();
@@ -69,10 +80,10 @@ export function Header() {
 
   return (
     <header className={compact || path !== "/" ? "mast compact" : "mast"}>
-      <Link href="/#home" aria-label="NIVAS home" onClick={(e) => handleHomeClick(e, "/#home")}><Logo /></Link>
+      <Link href="/#home" aria-label="NIVAS home" onNavigate={e => navigate(e, "/#home")}><Logo /></Link>
       <nav aria-label="Main" className="desktop-nav">
         {navigation.map(({ id, label, href }) => (
-          <Link href={href} key={id} aria-current={active === id ? "location" : undefined} onClick={(e) => handleHomeClick(e, href)}>
+          <Link href={href} key={id} aria-current={active === id ? "location" : undefined} onNavigate={e => navigate(e, href)}>
             {label}
             {active === id && <motion.span className="nav-rule" layoutId="section" transition={{ duration: reduced ? 0 : .38 }} />}
           </Link>
@@ -95,13 +106,13 @@ export function Header() {
           {navigation.map(({ id, label, href }, i) => (
             <motion.div key={id} initial={false} animate={{ opacity: menuOpen ? 1 : 0, y: menuOpen || reduced ? 0 : 16 }}
               transition={{ duration: reduced ? 0 : .33, delay: menuOpen && !reduced ? i * .045 : 0 }}>
-              <Link href={href} aria-current={active === id ? "location" : undefined} onClick={(e) => { dialog.current?.close(); handleHomeClick(e, href); }}>
+              <Link href={href} aria-current={active === id ? "location" : undefined} onNavigate={e => navigate(e, href)}>
                 {label}<ArrowUpRight />
               </Link>
             </motion.div>
           ))}
         </nav>
-        <Link className="button" href="/#showroom" onClick={() => dialog.current?.close()}>Visit Showroom <ArrowUpRight /></Link>
+        <Link className="button" href="/#showroom" onNavigate={e => navigate(e, "/#showroom")}>Visit Showroom <ArrowUpRight /></Link>
       </dialog>
     </header>
   );

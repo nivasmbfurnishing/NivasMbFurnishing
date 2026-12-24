@@ -5,6 +5,7 @@
   --gold: #d6b58a;
   --gutter: clamp(32px, 7.8vw, 190px);
   --height: calc(100svh - var(--bar));
+  --sequence-height: calc(var(--height) + 430svh);
   position: relative;
   background: var(--paper);
   color: var(--claret);
@@ -161,7 +162,7 @@
 }
 
 /* Only enhance once ScrollTrigger is available. The base layout is four readable spreads. */
-.house[data-motion] { height: calc(var(--height) + 430svh); }
+.house[data-motion] { height: var(--sequence-height); }
 .house[data-motion] .stage {
   position: sticky;
   top: var(--bar);
@@ -288,8 +289,7 @@
 
 @media (max-width: 640px) { .house { --bar: 68px; } }
 @media (max-aspect-ratio: 1/1), (max-width: 760px) {
-  .house { --gutter: 7vw; }
-  .house[data-motion] { height: calc(var(--height) + 310svh); }
+  .house { --gutter: 7vw; --sequence-height: calc(var(--height) + 310svh); }
   .house .chapter { align-items: flex-end; min-height: max(725px, var(--height)); }
   .house .chapter .copy { width: 100%; margin: 0 var(--gutter) 8svh; }
   .house[data-motion] .chapter .copy, .house[data-motion] .chapter[data-room="0"] .copy {
@@ -342,5 +342,9 @@
   .house[data-motion] .navigation { bottom: 16px; }
   .description { margin-top: 10px; }
   .plate { width: 22vw; top: 34%; }
+}
+/* Keep anchors below the four spreads stable while ScrollTrigger loads. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 350px) {
+  .house:not([data-motion]) .chapter { min-height: calc(var(--sequence-height) / 4); }
 }
 @media (scripting: none) { .spot, .textures { display: none; } }

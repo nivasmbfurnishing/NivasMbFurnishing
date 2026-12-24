@@ -1,56 +1,98 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
-import Image from "next/image";
-import dynamic from "next/dynamic";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MoveHorizontal, Pause, Play } from "lucide-react";
 import { reels } from "@/data/reels";
 import { ContactLink } from "@/components/ui/ContactLink";
-import { Arrows } from "@/components/ui/Arrows";
 import { InstagramIcon } from "@/components/ui/Social";
-import { useLoop } from "@/components/ui/useLoop";
-
-const ReelViewer = dynamic(() => import("./ReelViewer"), { ssr: false });
+import "./film/journal.css";
+import { mountJournal } from "./film/gallery";
+import ReelViewer, { type Selection } from "./ReelViewer";
 
 export function InstagramReels() {
-  const [selected, setSelected] = useState<number | null>(null);
-  const { track, move } = useLoop(48, selected !== null);
+  const root = useRef<HTMLElement>(null);
+  const gallery = useRef<ReturnType<typeof mountJournal> | null>(null);
+  const wasViewing = useRef(false);
+  const [active, setActive] = useState(0);
+  const [selected, setSelected] = useState<Selection | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const reel = reels[active];
+  const number = String(active + 1).padStart(2, "0");
+  const showPlay = paused || blocked;
 
-  if (!reels.length) return null;
+  useEffect(() => {
+    const instance = mountJournal(root.current!, setActive, setBlocked, setPaused);
+    gallery.current = instance;
+    return () => { instance.destroy(); gallery.current = null; };
+  }, []);
+
+  useLayoutEffect(() => {
+    // The viewer copies its final timestamp back on unmount. Start the
+    // gallery clock afterwards so it doesn't count that seek as playback.
+    if (wasViewing.current && !selected) gallery.current?.resume();
+    wasViewing.current = Boolean(selected);
+  }, [selected]);
+
+  function view(index: number) {
+    const card = root.current!.querySelectorAll<HTMLButtonElement>(".film-card")[index];
+    const bounds = card.getBoundingClientRect();
+    const video = card.querySelector("video")!;
+    gallery.current?.view(index);
+    setSelected({ index, video, bounds });
+  }
+
   return (
-    <section className="reels space" data-nav="reels" id="reels" aria-label="Instagram reels" aria-roledescription="carousel">
-      <div className="wrap reels-heading">
-        <div>
-          <ContactLink to="instagram" className="profile">
-            <span><Image src="/brand/nivas-logo.webp" width={48} height={48} alt="" unoptimized /></span>
-            @nivas.mbfurnishing <ArrowUpRight />
-          </ContactLink>
-          <h2>Inside the World <em className="whitespace-nowrap">of NIVAS.</em></h2>
-        </div>
-        {reels.length > 1 && <Arrows label="reel preview" move={move} />}
-      </div>
-      <div className="reel-track loop" ref={track}>
-        {[-1, 0, 1].map((copy) => (
-          <div className="reel-run" aria-hidden={copy !== 0} key={copy}>
-            {reels.map(({ title, poster, seconds }, i) => (
-              <button key={poster} type="button" className="reel" aria-label={"Play " + title}
-                tabIndex={copy === 0 ? 0 : -1} aria-haspopup="dialog"
-                onClick={(e) => { if (copy === 0) e.currentTarget.focus({ preventScroll: true }); setSelected(i); }}>
-                <span className="reel-photo">
-                  <Image src={poster} alt="" fill draggable={false} unoptimized />
-                  <span className="reel-time">0:{String(seconds).padStart(2, "0")}</span>
-                  <span className="reel-play"><Play fill="currentColor" /></span>
-                  <span className="reel-title">{title}</span>
-                </span>
-              </button>
-            ))}
-          </div>
+    <section ref={root} className="film-journal" style={{ backgroundColor: reel.tone ?? "#f5efe5" }}
+      data-nav="reels" id="reels" aria-labelledby="film-title" aria-roledescription="carousel"
+      onKeyDown={e => {
+        if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+        e.preventDefault();
+        const step = e.key === "ArrowRight" ? 1 : -1;
+        if (selected) view((selected.index + step + reels.length) % reels.length);
+        else gallery.current?.move(step);
+      }}>
+      <header className="film-heading">
+        <span className="film-mark" aria-hidden="true" />
+        <p className="film-kicker">The NIVAS Film Journal</p>
+        <h2 id="film-title"><span>Stories in</span>{" "}<em>Motion.</em></h2>
+        <p className="film-deck">A glimpse into the textures, details and moments that make a house a home.</p>
+      </header>
+      <div className="film-stage">
+        {reels.map(({ id, title, poster, seconds }, i) => (
+          <button key={id} type="button" className="film-card" aria-label={"View " + title}
+            tabIndex={i === active ? 0 : -1} aria-haspopup="dialog" onClick={() => view(i)}
+            aria-current={i === active ? "true" : undefined}>
+            <video muted playsInline loop preload="none" poster={poster} aria-hidden="true" disablePictureInPicture />
+            <span aria-hidden="true">00:{String(seconds).padStart(2, "0")}</span>
+          </button>
         ))}
+        <div className="film-cursor" aria-hidden="true">
+          <span>Drag <MoveHorizontal /></span><span>View <ArrowUpRight /></span>
+        </div>
       </div>
-      <div className="follow">
-        <ContactLink to="instagram" className="ink-link"><InstagramIcon /> Follow Our World on Instagram <ArrowUpRight /></ContactLink>
+      <div className="film-footer">
+        <div className="film-caption" aria-live={paused ? "polite" : "off"} aria-atomic="true">
+          <div key={reel.id}>
+            <p className="film-kicker">{number} <span aria-hidden="true">—</span> {reel.edit}</p>
+            <h3>{reel.title}</h3>
+          </div>
+          <a href={reel.href} className="ink-link">{reel.action} <ArrowUpRight /></a>
+        </div>
+        <div className="film-nav" role="group" aria-label="Film controls">
+          <button className="circle" type="button" aria-label="Previous film" onClick={() => gallery.current?.move(-1)}><ArrowLeft /></button>
+          <span className="film-count"><span key={number}>{number}</span></span>
+          <span className="film-progress" aria-hidden="true"><i /></span>
+          <span>{String(reels.length).padStart(2, "0")}</span>
+          <button className="circle" type="button" aria-label="Next film" onClick={() => gallery.current?.move(1)}><ArrowRight /></button>
+          <button className="circle film-toggle" type="button" aria-label={showPlay ? "Play silent films" : "Pause films and automatic navigation"}
+            onClick={() => gallery.current?.pause(!showPlay)}>{showPlay ? <Play /> : <Pause />}</button>
+        </div>
+        {blocked && <p role="status">Press play to start the silent films.</p>}
       </div>
-      {selected !== null && <ReelViewer initial={selected} close={() => setSelected(null)} />}
+      <ContactLink to="instagram" className="ink-link film-social"><InstagramIcon /> Discover More on Instagram <ArrowUpRight /></ContactLink>
+      {selected && <ReelViewer selected={selected} move={step => view((selected.index + step + reels.length) % reels.length)}
+        close={() => setSelected(null)} />}
     </section>
   );
 }

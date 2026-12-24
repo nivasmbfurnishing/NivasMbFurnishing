@@ -88,7 +88,7 @@ h2 em { color: var(--burgundy); }
     z-index: 100; pointer-events: none;
     animation: uncover 0s calc(var(--open-at) + var(--part-duration)) forwards;
   }
-  html:has(:target) .intro { visibility: hidden; }
+  html:is([data-nav-visited], :has(:target)) .intro { display: none; }
   .curtain-track {
     --velvet: #46102a url(/images/merlot-drapes.webp) center / 100% 100% no-repeat;
     position: absolute; top: 0; left: 50%; translate: -50% 0;
@@ -153,7 +153,7 @@ h2 em { color: var(--burgundy); }
   .hero-copy .hero-title { animation-delay: 1.77s; }
   .hero-copy .hero-intro { animation-delay: 1.85s; }
   .hero-copy .actions, .hero-foot { animation-delay: 1.93s; }
-  html:has(:target) :is(.hero-copy > *, .hero-foot) { animation-delay: -1s; }
+  html:is([data-nav-visited], :has(:target)) :is(.hero-copy > *, .hero-foot) { animation-delay: -1s; }
   .camera { animation: settle-fabric 5s ease-out 1.38s backwards; }
 }
 @keyframes unveil-mark { from { clip-path: inset(0 0 100%); opacity: 0; } to { clip-path: inset(0); opacity: 1; } }
@@ -200,8 +200,7 @@ h2 em { color: var(--burgundy); }
 .menu nav { display: grid; margin: clamp(24px, 7vh, 88px) auto; }
 .menu nav a { display: flex; align-items: center; justify-content: space-between; padding: 1.3vh 0; border-bottom: 1px solid #ffffff42; font: 400 clamp(30px, 5.2vh, 65px)/1.1 var(--display); }
 .menu nav svg { color: var(--coral); }
-.menu { transition: transform .48s var(--ease), display .48s allow-discrete, overlay .48s allow-discrete; transform: translateY(-100%); }
-.menu[open] { transform: translateY(0); }
+.menu[open] { transform: translateY(0); transition: transform .48s var(--ease); }
 @starting-style { .menu[open] { transform: translateY(-100%); } }
 
 .mast-actions { display: flex; align-items: center; justify-self: end; gap: clamp(10px, 1.5vw, 26px); }
