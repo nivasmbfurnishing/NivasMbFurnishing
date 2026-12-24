@@ -5,7 +5,7 @@ export function useDecodedSlide(index: number) {
   const stack = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(index);
   useEffect(() => {
-    const photo = stack.current!.querySelectorAll("img")[index];
+    const photo = stack.current!.querySelectorAll("picture")[index].querySelector("img")!;
     let active = true;
     const display = () => { if (active && photo.naturalWidth) setCurrent(index); };
     const decode = () => photo.decode().then(display, display);

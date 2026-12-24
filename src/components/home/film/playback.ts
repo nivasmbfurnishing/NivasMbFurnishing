@@ -11,6 +11,7 @@ export function createPlayback(root: HTMLElement, advance: () => void, onBlocked
   const modest = (device.deviceMemory ?? 8) <= 4 || device.hardwareConcurrency <= 4;
   const visible = new Set<HTMLVideoElement>();
   const playing = new Set<HTMLVideoElement>();
+  const positions = new Map<HTMLVideoElement, number>();
   const denied = new Set<HTMLVideoElement>();
   const phone = matchMedia("(max-width: 700px)");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,6 +64,14 @@ export function createPlayback(root: HTMLElement, advance: () => void, onBlocked
     progress.style.transform = "scaleX(0)";
   }
 
+  function release(video: HTMLVideoElement) {
+    if (!video.hasAttribute("src")) return;
+    positions.set(video, video.currentTime);
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+
   function sync() {
     const cap = Math.min(limit, motion.matches || device.connection?.saveData ? 1 :
       phone.matches ? (modest ? 1 : policy.mobile) : modest ? 3 : policy.desktop);
@@ -80,11 +89,19 @@ export function createPlayback(root: HTMLElement, advance: () => void, onBlocked
         playing.delete(video);
       }
     }
+    // Retain adjacent decoders for reverse swipes. Park distant clips.
+    videos.forEach((video, i) => {
+      const gap = Math.abs(i - active);
+      if (Math.min(gap, videos.length - gap) > (phone.matches ? 2 : 3)) release(video);
+    });
     for (const video of wanted) {
       if (playing.has(video) || denied.has(video)) continue;
       playing.add(video);
       video.muted = true;
-      if (!video.src) video.src = reels[videos.indexOf(video)].src;
+      if (!video.src) {
+        video.src = reels[videos.indexOf(video)].src;
+        video.currentTime = positions.get(video) ?? 0;
+      }
       void video.play().catch(error => {
         if (destroyed || !playing.has(video) || error.name === "AbortError") return;
         playing.delete(video);
@@ -95,6 +112,23 @@ export function createPlayback(root: HTMLElement, advance: () => void, onBlocked
     }
     clock();
   }
+
+  // All cards overlap during the entrance. Observe the stage separately so
+  // the initial stack doesn't fetch all fifteen posters at once.
+  let nearby = false;
+  function preparePosters() {
+    if (!nearby) return;
+    const radius = phone.matches ? 2 : 4;
+    for (let offset = -radius; offset <= radius; offset++) {
+      const index = (active + offset + videos.length) % videos.length;
+      if (!videos[index].poster) videos[index].poster = reels[index].poster;
+    }
+  }
+  const approach = new IntersectionObserver(([entry]) => {
+    nearby = entry.isIntersecting;
+    preparePosters();
+  }, { rootMargin: "120px 0px" });
+  approach.observe(root.querySelector(".film-stage")!);
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -116,12 +150,13 @@ export function createPlayback(root: HTMLElement, advance: () => void, onBlocked
   }, options);
   root.addEventListener("focusout", () => { focused = false; clock(); }, options);
   document.addEventListener("visibilitychange", sync, options);
-  phone.addEventListener("change", sync, options);
+  phone.addEventListener("change", () => { preparePosters(); sync(); }, options);
 
   return {
     select(index: number) {
       if (index === active) return;
       active = index;
+      preparePosters();
       reset();
       onBlocked(denied.has(videos[index]));
       sync();
@@ -149,8 +184,9 @@ export function createPlayback(root: HTMLElement, advance: () => void, onBlocked
       destroyed = true;
       events.abort();
       observer.disconnect();
+      approach.disconnect();
       gsap.ticker.remove(tick);
-      videos.forEach(video => video.pause());
+      videos.forEach(release);
     },
   };
 }

@@ -129,9 +129,10 @@ export function curtain(element: HTMLElement) {
   let rail = 0, hem = 0, velocity = 0, time = 0;
   let near = false, visible = true, ticking = false;
   let width = 0, height = 0;
+  const modest = navigator.hardwareConcurrency <= 4;
   const resize = new ResizeObserver(([entry]) => {
     const { width: w, height: h } = entry.contentRect;
-    const ratio = Math.min(devicePixelRatio, w < 760 ? 1.5 : 1.25, Math.sqrt(2250000 / (w*h)));
+    const ratio = Math.min(devicePixelRatio, modest ? 1 : w < 760 ? 1.5 : 1.25, Math.sqrt(2250000 / (w*h)));
     width = Math.round(w * ratio);
     height = Math.round(h * ratio);
   });
@@ -167,7 +168,7 @@ export function curtain(element: HTMLElement) {
   function init() {
     const gl = canvas.getContext("webgl", { premultipliedAlpha: false, antialias: false, depth: false, powerPreference: "low-power" });
     if (!gl || gl.isContextLost()) return;
-    mesh = createMesh(gl, image, element.clientWidth < 760);
+    mesh = createMesh(gl, image, modest || element.clientWidth < 760);
     sync();
   }
   function lost(event: Event) {

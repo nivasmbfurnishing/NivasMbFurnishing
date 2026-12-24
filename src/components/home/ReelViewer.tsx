@@ -55,6 +55,7 @@ export default function ReelViewer({ selected, close, move }: {
   useLayoutEffect(() => {
     const player = video.current!;
     const origin = selected.video;
+    if (!player.hasAttribute("src")) player.src = reels[selected.index].original;
     player.muted = true;
     player.currentTime = origin.currentTime;
     let resume = true;
@@ -73,6 +74,8 @@ export default function ReelViewer({ selected, close, move }: {
         if (!origin.src) origin.src = reels[selected.index].src;
         origin.currentTime = player.currentTime;
       }
+      player.removeAttribute("src");
+      player.load();
     };
   }, [selected]);
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { gsap } from "gsap";
 import { chapters } from "./chapters";
-import { curtain } from "./curtain";
+import type { curtain } from "./curtain";
 import s from "./house.module.css";
 
 const full = "inset(0% 0% 0% 0%)";
@@ -33,7 +33,20 @@ export function useHouseTimeline(root: RefObject<HTMLElement | null>) {
         const photos = rooms.map(room => room.querySelector<HTMLElement>("." + s.photo)!);
         const copies = rooms.map(room => room.querySelector<HTMLElement>("." + s.copy)!);
         const crops = rooms.map(room => room.querySelector<HTMLElement>("." + s.crop)!);
-        const cloth = curtain(find(s.cloth));
+        const fabric = find(s.cloth);
+        let cloth: ReturnType<typeof curtain> | undefined;
+        let cancelled = false;
+        const approach = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          approach.disconnect();
+          section.dataset.near = "true";
+          void import("./curtain").then(module => {
+            if (cancelled) return;
+            cloth = module.curtain(fabric);
+            sync();
+          }).catch(() => { /* CSS panels remain usable without WebGL. */ });
+        }, { rootMargin: "100% 0px" });
+        approach.observe(section);
         const state = { opening: 0 };
         const frame = portrait ? "inset(6% 19% 51% 14%)" : "inset(9% 12% 19% 52%)";
         const below = portrait ? "inset(49% 19% 51% 14%)" : "inset(81% 12% 19% 52%)";
@@ -41,7 +54,8 @@ export function useHouseTimeline(root: RefObject<HTMLElement | null>) {
         let last = -1, previousPhase = "";
         function sync() {
           const t = film.time();
-          cloth.update(state.opening, t < 41);
+          if (cloth) cloth.update(state.opening, t < 41);
+          else fabric.style.setProperty("--pull", String(state.opening ** 2 * (3 - 2 * state.opening)));
           const index = t < cuts[1] ? 0 : t < cuts[2] ? 1 : t < cuts[3] ? 2 : 3;
           const phase = t < 10 ? "intro" : t < 18 ? "opening" : String(index);
           if (phase !== previousPhase) {
@@ -121,7 +135,11 @@ export function useHouseTimeline(root: RefObject<HTMLElement | null>) {
         };
         return () => {
           jump.current = () => {};
-          cloth.destroy();
+          cancelled = true;
+          approach.disconnect();
+          cloth?.destroy();
+          delete section.dataset.near;
+          fabric.style.removeProperty("--pull");
           [intro, nav, ...rooms].forEach(el => { el.inert = false; });
           delete section.dataset.motion;
           delete section.dataset.phase;

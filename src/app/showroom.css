@@ -1,8 +1,8 @@
 /* Editorial and collection spreads */
 .story, .showroom { display: grid; grid-template-columns: 45% 1fr; gap: 10%; align-items: center; }
-.story-photo, .collection-figure > div, .swatches figure > div, .show-photos > div { position: relative; overflow: hidden; }
+.story-photo, .swatches figure > div, .show-photos > div { position: relative; overflow: hidden; }
 .story-photo { aspect-ratio: 4 / 5; }
-.story-photo img, .swatches img, .show-photos img, .reel img { object-fit: cover; }
+.story-photo img, .swatches img, .show-photos img { object-fit: cover; }
 .story-copy h2, .show-info h2 { margin-bottom: clamp(22px, 2.4vw, 42px); }
 .story-copy p + p { margin-top: 14px; }
 .story-copy .ink-link { margin-top: 28px; }

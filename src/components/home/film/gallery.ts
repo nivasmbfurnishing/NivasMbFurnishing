@@ -41,14 +41,18 @@ export function mountJournal(root: HTMLElement, select: (index: number) => void,
       playback.select(next);
       if (follow) cards[next].focus({ preventScroll: true });
     }
+    const lift = 1 - Math.pow(1 - clamp(fan * 2.6), 3);
     cards.forEach((card, i) => {
       const d = distance(i - position);
       const a = Math.abs(d);
+      if (a > 4.3) {
+        if (card.style.visibility !== "hidden") card.style.visibility = "hidden";
+        return;
+      }
       const depth = Math.min(a, 3.5);
       const side = Math.sign(d);
       const open = fan === 1 ? 1 : ease(clamp((fan - .12 - depth * .063) / .64));
       const arc = Math.sin(open * Math.PI);
-      const lift = 1 - Math.pow(1 - clamp(fan * 2.6), 3);
       const scale = 1 - shrink * depth + .009 * depth * depth;
       const size = (.91 + .09 * lift - .024 * depth) * (1 - open) + scale * open;
       const rotation = d * (angle * open + 2.3 * (1 - open)) + side * arc * depth * 6;
@@ -61,7 +65,7 @@ export function mountJournal(root: HTMLElement, select: (index: number) => void,
         .095 * arc * depth + pivot * (1 - Math.cos(radians));
       card.style.transform = `translate3d(${x*width}px,${y*width}px,0) rotate(${rotation}deg) scale(${size})`;
       card.style.zIndex = String(100 - Math.round(a * 10));
-      card.style.visibility = a > 4.3 ? "hidden" : "visible";
+      if (card.style.visibility !== "visible") card.style.visibility = "visible";
     });
   }
 

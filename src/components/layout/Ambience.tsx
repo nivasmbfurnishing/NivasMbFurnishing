@@ -36,6 +36,8 @@ export function Ambience() {
 
     function dispose() {
       player?.request.abort();
+      player?.source.disconnect();
+      player?.volume.disconnect();
       void player?.context.close();
       player = null;
     }

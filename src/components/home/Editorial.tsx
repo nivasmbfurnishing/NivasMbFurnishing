@@ -33,7 +33,7 @@ export function MaterialExperience() {
       <div className="swatches">
         {materials.map(({ id, alt, title }) => (
           <figure key={id}>
-            <div><Image src={"/images/" + id + ".webp"} alt={alt} fill unoptimized /></div>
+            <div><Image src={"/images/" + id + ".webp"} alt={alt} fill sizes="(max-width: 720px) 45vw, 26vw" /></div>
             <figcaption>{title}</figcaption>
           </figure>
         ))}

@@ -7,7 +7,10 @@ import { ContactLink } from "@/components/ui/ContactLink";
 import { InstagramIcon } from "@/components/ui/Social";
 import "./film/journal.css";
 import { mountJournal } from "./film/gallery";
-import ReelViewer, { type Selection } from "./ReelViewer";
+import dynamic from "next/dynamic";
+import type { Selection } from "./ReelViewer";
+
+const ReelViewer = dynamic(() => import("./ReelViewer"));
 
 export function InstagramReels() {
   const root = useRef<HTMLElement>(null);
@@ -59,11 +62,12 @@ export function InstagramReels() {
         <p className="film-deck">A glimpse into the textures, details and moments that make a house a home.</p>
       </header>
       <div className="film-stage">
-        {reels.map(({ id, title, poster, seconds }, i) => (
+        {reels.map(({ id, title, seconds }, i) => (
           <button key={id} type="button" className="film-card" aria-label={"View " + title}
             tabIndex={i === active ? 0 : -1} aria-haspopup="dialog" onClick={() => view(i)}
+            onPointerEnter={() => void import("./ReelViewer")} onFocus={() => void import("./ReelViewer")}
             aria-current={i === active ? "true" : undefined}>
-            <video muted playsInline loop preload="none" poster={poster} aria-hidden="true" disablePictureInPicture />
+            <video muted playsInline loop preload="none" poster={i === 0 ? reels[0].poster : undefined} aria-hidden="true" disablePictureInPicture />
             <span aria-hidden="true">00:{String(seconds).padStart(2, "0")}</span>
           </button>
         ))}

@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
-import { motion } from "framer-motion";
 import { navigation } from "@/config/site-config";
 import { Logo } from "@/components/ui/Brand";
 import { ContactLink } from "@/components/ui/ContactLink";
@@ -20,6 +19,25 @@ export function Header() {
   const [section, setSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const active = path === "/" ? section : path.startsWith("/journal") ? "journal" : "collections";
+
+  const rule = useRef<HTMLSpanElement>(null);
+  const previous = useRef<HTMLElement | null>(null);
+
+  // Keep the travelling underline without loading the motion library on every route.
+  useLayoutEffect(() => {
+    const line = rule.current;
+    const from = previous.current;
+    const to = line?.parentElement;
+    previous.current = to ?? null;
+    if (reduced || !line || !from || !to || from === to || !to.offsetWidth) return;
+    const offset = from.offsetLeft - to.offsetLeft;
+    const scale = from.offsetWidth / to.offsetWidth;
+    const animation = line.animate([
+      { transform: "translateX(" + offset + "px) scaleX(" + scale + ")" },
+      { transform: "none" },
+    ], { duration: 380, easing: "ease-out" });
+    return () => animation.cancel();
+  }, [active, reduced]);
 
   function navigate(event: { preventDefault(): void }, href: string) {
     document.documentElement.dataset.navVisited = "true";
@@ -85,7 +103,7 @@ export function Header() {
         {navigation.map(({ id, label, href }) => (
           <Link href={href} key={id} aria-current={active === id ? "location" : undefined} onNavigate={e => navigate(e, href)}>
             {label}
-            {active === id && <motion.span className="nav-rule" layoutId="section" transition={{ duration: reduced ? 0 : .38 }} />}
+            {active === id && <span ref={rule} className="nav-rule" />}
           </Link>
         ))}
       </nav>
@@ -104,12 +122,11 @@ export function Header() {
         </div>
         <nav aria-label="Mobile">
           {navigation.map(({ id, label, href }, i) => (
-            <motion.div key={id} initial={false} animate={{ opacity: menuOpen ? 1 : 0, y: menuOpen || reduced ? 0 : 16 }}
-              transition={{ duration: reduced ? 0 : .33, delay: menuOpen && !reduced ? i * .045 : 0 }}>
+            <div key={id} style={{ animationDelay: i * 45 + "ms" }}>
               <Link href={href} aria-current={active === id ? "location" : undefined} onNavigate={e => navigate(e, href)}>
                 {label}<ArrowUpRight />
               </Link>
-            </motion.div>
+            </div>
           ))}
         </nav>
         <Link className="button" href="/#showroom" onNavigate={e => navigate(e, "/#showroom")}>Visit Showroom <ArrowUpRight /></Link>

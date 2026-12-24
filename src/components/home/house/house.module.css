@@ -225,9 +225,10 @@
 .cloth canvas { width: 100%; height: 100%; visibility: hidden; }
 .cloth[data-ready] canvas { visibility: visible; }
 .cloth[data-ready] .panel { display: none; }
+.house[data-near] { --sheer: url(/images/house/sheer.webp); }
 .panel {
   width: 50.3%;
-  background: #f1e7d9 url(/images/house/sheer.webp) left center / 200% 100% no-repeat;
+  background: #f1e7d9 var(--sheer, none) left center / 200% 100% no-repeat;
   transform-origin: left;
   transform: scaleX(calc(1 - .86 * var(--pull, 0)));
   opacity: .94;
@@ -242,7 +243,7 @@
   width: 75%;
   height: 116%;
   translate: -50% 0;
-  background: url(/images/house/sheer.webp) 70% 50% / 250% 100%;
+  background: var(--sheer, none) 70% 50% / 250% 100%;
   mask-image: linear-gradient(90deg,transparent,black 44% 56%,transparent);
   transform: skewX(-4deg);
 }

@@ -17,24 +17,37 @@ export function Hero() {
   const inView = useInView(hero, { amount: 0.3 });
   const [index, setIndex] = useState(0);
   const { stack, current: slide } = useDecodedSlide(index);
+  const [prepared, setPrepared] = useState([0]);
+  function prepare(next: number) {
+    setPrepared(ids => ids.includes(next) ? ids : [...ids, next]);
+  }
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
   const rotate = inView && !reduced && !paused;
-  const move = (delta: number) => setIndex((s) => (s + delta + slides.length) % slides.length);
+  const move = (delta: number) => {
+    const next = (index + delta + slides.length) % slides.length;
+    prepare(next);
+    setIndex(next);
+  };
 
   useEffect(() => {
     if (!rotate) return;
-    let timer: number;
+    let timer: number, warmup: number;
+    const next = (index + 1) % slides.length;
     function schedule() {
       window.clearTimeout(timer);
+      window.clearTimeout(warmup);
       if (!document.hidden) {
-        timer = window.setTimeout(() => setIndex((i) => (i + 1) % slides.length), slideDuration);
+        // Give the first frame priority, then decode only the upcoming slide.
+        warmup = window.setTimeout(() => prepare(next), slideDuration - 2000);
+        timer = window.setTimeout(() => { prepare(next); setIndex(next); }, slideDuration);
       }
     }
     schedule();
     document.addEventListener("visibilitychange", schedule);
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(warmup);
       document.removeEventListener("visibilitychange", schedule);
     };
   }, [rotate, index]);
@@ -46,8 +59,8 @@ export function Hero() {
           {slides.map(({ id, alt }, i) => (
             <picture key={id} data-current={slide === i}>
               {i === 0 && <source media="(max-aspect-ratio: 4/5)" srcSet="/images/living-mobile.webp" />}
-              <Image src={"/images/" + id + ".webp"} alt={alt} aria-hidden={slide !== i} fill unoptimized
-                loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} />
+              {prepared.includes(i) && <Image src={"/images/" + id + ".webp"} alt={alt} aria-hidden={slide !== i} fill unoptimized
+                loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} />}
             </picture>
           ))}
         </div>
