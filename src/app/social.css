@@ -45,7 +45,10 @@
 }
 .reel-photo img { z-index: -2; transition: transform .56s var(--ease); }
 .reel-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#180e0866, transparent 22%,transparent 48%,#190c0ee8); }
-.reel-time { position: absolute; top: 5%; right: 8%; text-shadow: 0 1px 4px #2a1b16; }
+.reel-time {
+  font: 500 11px/1.4 var(--font-dm-sans), sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: .12em;
+  position: absolute; top: 5%; right: 8%; text-shadow: 0 1px 4px #2a1b16; }
 .reel-title { position: absolute; bottom: 6%; left: 8%; width: 84%; font: 400 clamp(28px, 2.4vw, 48px)/1.05 var(--display); }
 .reel-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #fff; background: #25120f60; transform: translate(-50%,-50%); border-radius: 50%; transition: .4s; }
 .reel-play svg { width: 17px; margin-left: 2px; }

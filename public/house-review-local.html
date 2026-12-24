@@ -1,0 +1,16 @@
+<!doctype html><meta name="viewport" content="width=device-width"><style>*{margin:0}iframe{border:0;transform-origin:0 0}body{background:#aaa;overflow:hidden}form{height:32px;display:flex;align-items:center;gap:5px;font:12px Arial}</style>
+<form>Size<select id="dim"><option>1440x900<option>390x844<option>375x812<option>430x932<option>768x1024<option>1024x768<option>1920x1080<option>2560x1440<option>360x640</select>
+<input id="step" type="number" min="0" max="105" value="0" style="width:50px"><button>Go</button><button type=button id="restart">Reload</button><button type=button id="fallback">Lose GL</button><output></output></form>
+<iframe src="/#gallery" id="test"></iframe>
+<script>
+const out=document.querySelector("output")
+function size(){
+const [w,h]=dim.value.split("x").map(Number)
+test.width=w;test.height=h;test.style.transform='scale('+Math.min((innerHeight-32)/h,innerWidth/w,1)+')'
+}
+function go(){let win=test.contentWindow,g=win.document.querySelector('#gallery'),stage=g.firstElementChild;win.scrollTo({top:win.scrollY+g.getBoundingClientRect().top-parseFloat(win.getComputedStyle(stage).top)+(g.offsetHeight-stage.offsetHeight)*step.value/100,behavior:'instant'})}
+size();dim.onchange=()=>{size();setTimeout(go,500)};document.forms[0].onsubmit=e=>{e.preventDefault();go()}
+restart.onclick=()=>test.contentWindow.location.reload()
+fallback.onclick=()=>test.contentDocument.querySelector("#gallery canvas").getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext()
+setInterval(()=>{let d=test.contentDocument,g=d.querySelector('#gallery');if(!g)return;let btns=[...g.querySelectorAll('article:not([inert]) button')];out.value=[d.documentElement.scrollWidth,g.dataset.phase,!!g.querySelector('[data-ready]'), ...btns.map(b=>{const r=b.getBoundingClientRect();return b.contains(d.elementFromPoint(r.x+r.width/2,r.y+r.height/2))?'ok':'miss'})].join(' ')},500)
+</script>

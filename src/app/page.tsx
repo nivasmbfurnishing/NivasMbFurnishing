@@ -21,9 +21,9 @@ export default function HomePage() {
         <InstagramReels />
         <CampaignBanner />
         <BrandStory />
+        <LifestyleGallery />
         <Collections />
         <MaterialExperience />
-        <LifestyleGallery />
         <BrandsCarousel />
         <JournalSpread />
         <Showroom />

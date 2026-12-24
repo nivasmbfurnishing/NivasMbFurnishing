@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "./showroom.css";
-@import "./sequences.css";
 @import "./social.css";
 @import "./campaign.css";
 @import "./journal.css";
@@ -249,7 +248,7 @@ html:has(.viewer[open]) .sound i { animation-play-state: paused; }
 .hero-title > span > * { display: block; }
 .hero-title em { letter-spacing: -.035em; word-spacing: .035em; }
 .hero-intro { margin: clamp(25px, 2vw, 39px) 0 clamp(30px, 2.6vw, 52px); font-size: clamp(16px, 1.23vw, 22px); line-height: 1.66; font-weight: 400; max-width: 46ch; text-wrap: pretty; }
-.hero .ink-link, .rooms .ink-link { color: var(--ivory); }
+.hero .ink-link { color: var(--ivory); }
 .hero-foot { position: absolute; bottom: clamp(28px, 4.6svh, 60px); left: var(--edge); right: var(--edge); display: flex; justify-content: flex-end; align-items: center; }
 .scroll-cue, .hero-slider, .counter { display: flex; align-items: center; }
 .scroll-cue { gap: 14px; font-size: 10px; letter-spacing: .2em; min-height: 44px; }
@@ -333,5 +332,5 @@ html:has(.viewer[open]) .sound i { animation-play-state: paused; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }
 @media (scripting: none) {
-  .menu-button, .hero-slider, .arrows, .reel-track, .room-options { display: none !important; }
+  .menu-button, .hero-slider, .arrows, .reel-track { display: none !important; }
 }
