@@ -59,10 +59,6 @@ export function ScrollMotion() {
         gsap.from(".show-photos > div", {
           y: 40, stagger: 0.14, duration: 1, ease: "power3.out", scrollTrigger: entrance(".show-photos"),
         });
-        gsap.from(".invitation h2", {
-          y: 24, clipPath: "inset(0 0 90% 0)", duration: 1, ease: "power3.out",
-          scrollTrigger: entrance(".invitation h2"),
-        });
       });
       media.add("(min-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.to(".hero-view", {

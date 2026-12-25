@@ -1,0 +1,156 @@
+.journey {
+  --bar: 78px;
+  --footer: #2e101e;
+  background: var(--footer);
+  color: #fff8ed;
+  text-align: center;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+}
+.interior {
+  position: relative;
+  isolation: isolate;
+  height: clamp(300px, 42vw, 74svh);
+  background: var(--footer);
+}
+.interior picture { position: absolute; inset: 0; }
+.interior img, .interior canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.interior canvas {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.interior::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 64%, var(--footer));
+  pointer-events: none;
+}
+.journey[data-motion] { height: 395svh; }
+.journey[data-motion] .stage {
+  position: sticky;
+  top: var(--bar);
+  height: calc(100svh - var(--bar));
+  container-type: size;
+}
+.journey[data-motion] .interior { position: absolute; inset: 0; height: 100%; }
+.journey[data-rendered] canvas { visibility: visible; }
+/* Keep the exact end crop in the document while the stage releases. The
+   browser can discard the WebGL drawing buffer as it scrolls out of view. */
+.journey[data-rendered] .interior::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("/images/infinite-home/wide-wall.webp") center / cover;
+  opacity: 0;
+}
+.journey[data-still] .interior::before { opacity: 1; }
+.journey[data-motion] .interior::after { z-index: 2; }
+.journey[data-motion] .interior::after {
+  opacity: var(--settle, 0);
+  background: linear-gradient(transparent 63%, var(--footer)), #29081724;
+}
+.journey[data-motion]:not([data-rendered]) .interior::after {
+  background: linear-gradient(#290817bd 62%, var(--footer));
+}
+.skip {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  right: max(22px, 3vw);
+  bottom: max(24px, 4svh, env(safe-area-inset-bottom));
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #26091275;
+  border: 1px solid #fff3;
+  color: white;
+  transition: background .35s;
+}
+.skip:hover, .skip:focus-visible { background: var(--wine); }
+.journey[data-motion]:not([data-ready]) .skip { display: grid; }
+.invitation {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(24px, 3.5vw, 62px) 18px clamp(56px, 7vw, 116px);
+}
+.journey[data-motion] .invitation {
+  position: absolute;
+  inset: 0;
+  opacity: var(--settle, 0);
+  padding: 0 18px max(2cqh, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.invitation h2 {
+  font-size: clamp(58px, min(8.15vw, 14.5cqh), 128px);
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+.invitation h2 > span {
+  display: block;
+  overflow: clip;
+  margin: -.16em;
+  padding: .16em;
+}
+.invitation [data-line] { display: block; }
+.invitation h2 em { color: #f9dcb8; }
+.invitation p {
+  margin: clamp(21px, 3.5cqh, 36px) 0 clamp(29px, 4.4cqh, 50px);
+  font-size: clamp(16px, 1.26vw, 20px);
+  letter-spacing: .01em;
+  line-height: 1.55;
+}
+.link:global(.button) {
+  min-height: clamp(56px, 7.6cqh, 68px);
+  gap: clamp(13px, 1.4vw, 24px);
+  padding-inline: clamp(24px, 2.3vw, 40px);
+  background: #fff5e6;
+  color: #431023;
+  pointer-events: auto;
+}
+.journey[data-motion]:not([data-ready]) .link { pointer-events: none; }
+.link:global(.button):hover { background: #ebc792; color: #381023; }
+.link:global(.button):hover svg:first-child { transform: none; }
+.link:global(.button):hover svg:last-child { transform: translate(4px,-4px); }
+.link:focus-visible { outline-color: var(--ivory); }
+
+@media (max-aspect-ratio: 1/1) {
+  .journey[data-motion] { height: 312svh; }
+  .journey[data-rendered] .interior::before { background-image: url("/images/infinite-home/tall-wall.webp"); }
+  .interior { height: min(128vw, 70svh); }
+  .invitation h2 { font-size: clamp(48px, 14.8vw, 98px); }
+}
+@media (max-width: 640px) {
+  .journey { --bar: 68px; }
+  .invitation p { font-size: 15px; }
+}
+@container (height < 520px) {
+  .invitation h2 { font-size: min(12vw, 14cqh); }
+  .invitation p { margin: 15px 0 20px; }
+  .link:global(.button) { min-height: 48px; }
+}
+/* Prevent a flash of the static invitation on direct fragment loads.
+   If scripting fails, the default document remains usable after this beat. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  .journey:target:not([data-motion]) .invitation {
+    animation: initial-copy 1s step-end;
+  }
+  @keyframes initial-copy { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link:global(.button), .link:global(.button) svg { transition: none; }
+}

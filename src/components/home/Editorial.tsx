@@ -1,9 +1,8 @@
 import Image from "next/image";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
-import { WhatsAppIcon } from "@/components/ui/Social";
 import { materials } from "@/data/collections";
 import { ContactLink } from "@/components/ui/ContactLink";
-import { Address, Logo } from "@/components/ui/Brand";
+import { Address } from "@/components/ui/Brand";
 
 export function BrandStory() {
   return (
@@ -61,17 +60,6 @@ export function Showroom() {
         <div><Image src="/images/showroom/displays.webp" alt="Vases, flowers and glassware on the NIVAS showroom floor" fill sizes="(max-width: 720px) 45vw, 22vw" /></div>
         <div><Image src="/images/collections/front.webp" alt="NIVAS by MB Furnishing signage and glass frontage in Bistupur Market" fill sizes="(max-width: 720px) 90vw, 48vw" /></div>
       </div>
-    </section>
-  );
-}
-
-export function FinalCTA() {
-  return (
-    <section className="invitation space" data-nav="contact">
-      <Logo />
-      <h2>Make Room<br />for <em>Beautiful Living.</em></h2>
-      <p>Discover furnishings that reflect your style, your story and the way you live.</p>
-      <ContactLink to="whatsapp" className="button"><WhatsAppIcon /> Chat on WhatsApp <ArrowUpRight /></ContactLink>
     </section>
   );
 }

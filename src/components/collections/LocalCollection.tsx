@@ -88,8 +88,9 @@ export function LocalCollection({ id }: { id: string }) {
           <div>
             <h2>{feature}</h2>
             <p className="prose">{study.note}</p>
-            {id === "wallpapers" && <Link className="ink-link" href="/#showroom">Explore at our Bistupur showroom <ArrowUpRight /></Link>}
-            {id === "flooring" && <a className="ink-link" href="https://www.lamiwood.in/products/">View Lamiwood finishes <ArrowUpRight /></a>}
+            {(id === "wallpapers" || id === "flooring") && (
+              <a className="ink-link" href="#visit">Explore at our Bistupur showroom <ArrowUpRight /></a>
+            )}
           </div>
         </div>
       </section>

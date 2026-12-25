@@ -29,12 +29,6 @@
 .show-photos > div:nth-child(2) { margin-top: 16%; }
 .show-photos > div:last-child { grid-column: 1/-1; aspect-ratio: 2.6; }
 .show-photos > div:last-child img { object-position: 50% 34%; }
-.invitation { position: relative; isolation: isolate; text-align: center; color: var(--ivory); background: #6d1c42; overflow: hidden; padding-inline: var(--edge); }
-.invitation::before { content: ""; z-index: -1; position: absolute; inset: 0; background: url(/images/velvet.webp) 56% 45% / cover; mix-blend-mode: luminosity; opacity: .33; }
-.invitation .logo { width: clamp(118px, 10.5vw, 198px); margin: 0 auto clamp(28px, 2.8vw, 54px); }
-.invitation h2 { font-size: clamp(55px, 8.3vw, 170px); line-height: .95; }
-.invitation p { font-size: clamp(15px, 1.2vw, 21px); line-height: 1.6; margin: 28px auto 33px; max-width: 41ch; }
-.invitation .button:hover { background: var(--wine); }
 @media (max-width: 1050px) {
   .story, .showroom { gap: 6%; }
   .story, .showroom { grid-template-columns: 46% 1fr; }
@@ -64,7 +58,6 @@
   .show-info .actions { gap: 18px; }
   .show-info .button { gap: 10px; }
   .show-info > .ink-link { margin-top: 12px; }
-  .invitation h2 { font-size: 12.3vw; }
 }
 
 /* Direct contact, WhatsApp enquiry and showroom location */

@@ -8,7 +8,8 @@ import { LifestyleGallery } from "@/components/home/LifestyleGallery";
 import { BrandsCarousel } from "@/components/home/BrandsCarousel";
 import { InstagramReels } from "@/components/home/InstagramReels";
 import { Contact } from "@/components/home/Contact";
-import { BrandStory, MaterialExperience, Showroom, FinalCTA } from "@/components/home/Editorial";
+import { BrandStory, MaterialExperience, Showroom } from "@/components/home/Editorial";
+import { FinalCTA } from "@/components/home/infinite-home/FinalCTA";
 
 export default function HomePage() {
   return (
