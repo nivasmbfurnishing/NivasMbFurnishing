@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { rooms } from "@/data/collections";
 import { useReducedMotion } from "@/components/useReducedMotion";
-import { Arrows } from "@/components/ui/Arrows";
 import { useDecodedSlide } from "@/components/ui/useDecodedSlide";
 
 const slides = rooms.slice(0, 3);
@@ -21,14 +20,8 @@ export function Hero() {
   function prepare(next: number) {
     setPrepared(ids => ids.includes(next) ? ids : [...ids, next]);
   }
-  const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
-  const rotate = inView && !reduced && !paused;
-  const move = (delta: number) => {
-    const next = (index + delta + slides.length) % slides.length;
-    prepare(next);
-    setIndex(next);
-  };
+  const rotate = inView && !reduced;
 
   useEffect(() => {
     if (!rotate) return;
@@ -87,13 +80,6 @@ export function Hero() {
             <span><motion.i initial={false} animate={{ x: slide * 100 + "%" }} transition={{ duration: reduced ? 0 : 0.5 }} /></span>
             0{slides.length}
           </div>
-          {!reduced && (
-            <button type="button" className="hero-playback" aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-              onClick={() => setPaused((value) => !value)}>
-              {paused ? <Play /> : <Pause />}
-            </button>
-          )}
-          <Arrows label="interior" move={move} />
         </div>
       </div>
     </section>

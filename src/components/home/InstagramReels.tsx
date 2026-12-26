@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MoveHorizontal, Pause, Play } from "lucide-react";
+import { ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { reels } from "@/data/reels";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { InstagramIcon } from "@/components/ui/Social";
@@ -22,7 +22,6 @@ export function InstagramReels() {
   const [blocked, setBlocked] = useState(false);
   const reel = reels[active];
   const number = String(active + 1).padStart(2, "0");
-  const showPlay = paused || blocked;
 
   useEffect(() => {
     const instance = mountJournal(root.current!, setActive, setBlocked, setPaused);
@@ -83,14 +82,10 @@ export function InstagramReels() {
           </div>
           <a href={reel.href} className="ink-link">{reel.action} <ArrowUpRight /></a>
         </div>
-        <div className="film-nav" role="group" aria-label="Film controls">
-          <button className="circle" type="button" aria-label="Previous film" onClick={() => gallery.current?.move(-1)}><ArrowLeft /></button>
+        <div className="film-nav" aria-label="Film progress">
           <span className="film-count"><span key={number}>{number}</span></span>
           <span className="film-progress" aria-hidden="true"><i /></span>
           <span>{String(reels.length).padStart(2, "0")}</span>
-          <button className="circle" type="button" aria-label="Next film" onClick={() => gallery.current?.move(1)}><ArrowRight /></button>
-          <button className="circle film-toggle" type="button" aria-label={showPlay ? "Play silent films" : "Pause films and automatic navigation"}
-            onClick={() => gallery.current?.pause(!showPlay)}>{showPlay ? <Play /> : <Pause />}</button>
         </div>
         {blocked && <p role="status">Press play to start the silent films.</p>}
       </div>

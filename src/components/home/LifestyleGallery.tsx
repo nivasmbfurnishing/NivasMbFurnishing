@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Plus, X } from "lucide-react";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { WhatsAppIcon } from "@/components/ui/Social";
 import { useSwipe } from "@/components/ui/useSwipe";
@@ -99,10 +99,6 @@ export function LifestyleGallery() {
                 <i />
               </button>
             ))}
-          </div>
-          <div className={s.controls}>
-            <button className="circle" type="button" aria-label={active ? "Previous chapter" : "Close curtains"} onClick={() => go(active - 1)}><ArrowLeft /></button>
-            <button className="circle" type="button" aria-label={active === 3 ? "Continue to collections" : "Next chapter"} onClick={() => go(active + 1)}><ArrowRight /></button>
           </div>
         </nav>
       </div>
