@@ -6,7 +6,7 @@ type Device = Navigator & { connection?: { saveData?: boolean }; deviceMemory?: 
 
 export function createPlayback(root: HTMLElement, advance: () => void, onBlocked: (blocked: boolean) => void) {
   const videos = Array.from(root.querySelectorAll<HTMLVideoElement>(".film-card video"));
-  const progress = root.querySelector<HTMLElement>(".film-progress i")!;
+  const progress = root.querySelector<HTMLElement>(".film-progress i");
   const device = navigator as Device;
   const modest = (device.deviceMemory ?? 8) <= 4 || device.hardwareConcurrency <= 4;
   const visible = new Set<HTMLVideoElement>();
@@ -29,7 +29,7 @@ export function createPlayback(root: HTMLElement, advance: () => void, onBlocked
     if (!video.paused && !video.seeking && Number.isFinite(video.duration)) {
       const delta = now >= last ? now - last : video.duration - last + now;
       elapsed += delta;
-      progress.style.transform = "scaleX(" + Math.min(1, elapsed / policy.seconds) + ")";
+      if (progress) progress.style.transform = "scaleX(" + Math.min(1, elapsed / policy.seconds) + ")";
     }
     last = now;
     if (elapsed >= policy.seconds) return advance();
@@ -61,7 +61,7 @@ export function createPlayback(root: HTMLElement, advance: () => void, onBlocked
     elapsed = 0;
     last = videos[active].currentTime;
     samples = dropped = 0;
-    progress.style.transform = "scaleX(0)";
+    if (progress) progress.style.transform = "scaleX(0)";
   }
 
   function release(video: HTMLVideoElement) {

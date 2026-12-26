@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const key = "nivas-music";
 const level = 0.24;
 const labels = {
   off: "Play NIVAS music",
@@ -28,7 +27,6 @@ export function Ambience() {
 
   useEffect(() => {
     let enabled = false;
-    try { enabled = localStorage.getItem(key) === "on"; } catch { /* Storage is optional. */ }
 
     let player: ReturnType<typeof createPlayer> | null = null;
     let fadeTimer: number | undefined;
@@ -103,7 +101,6 @@ export function Ambience() {
 
     chooseMusic.current = (on) => {
       enabled = on;
-      try { localStorage.setItem(key, on ? "on" : "off"); } catch { /* Private browsing. */ }
       if (on) return sync();
 
       setStatus("off");

@@ -76,20 +76,13 @@ export function InstagramReels() {
       </div>
       <div className="film-footer">
         <div className="film-caption" aria-live={paused ? "polite" : "off"} aria-atomic="true">
-          <div key={reel.id}>
-            <p className="film-kicker">{number} <span aria-hidden="true">—</span> {reel.edit}</p>
-            <h3>{reel.title}</h3>
-          </div>
-          <a href={reel.href} className="ink-link">{reel.action} <ArrowUpRight /></a>
+          <p className="film-kicker">{number} <span aria-hidden="true">—</span> {reel.edit}</p>
+          <h3 key={reel.id}>{reel.title}</h3>
+          <ContactLink to="instagram" className="ink-link film-social"><InstagramIcon /> Discover More on Instagram <ArrowUpRight /></ContactLink>
         </div>
-        <div className="film-nav" aria-label="Film progress">
-          <span className="film-count"><span key={number}>{number}</span></span>
-          <span className="film-progress" aria-hidden="true"><i /></span>
-          <span>{String(reels.length).padStart(2, "0")}</span>
-        </div>
+        <a href={reel.href} className="ink-link film-visit">{reel.action} <ArrowUpRight /></a>
         {blocked && <p role="status">Press play to start the silent films.</p>}
       </div>
-      <ContactLink to="instagram" className="ink-link film-social"><InstagramIcon /> Discover More on Instagram <ArrowUpRight /></ContactLink>
       {selected && <ReelViewer selected={selected} move={step => view((selected.index + step + reels.length) % reels.length)}
         close={() => setSelected(null)} />}
     </section>
