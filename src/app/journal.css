@@ -122,3 +122,31 @@
 .collection-faq dd { line-height: 1.65; }
 .collection-links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 1.5rem; }
 .collection-links .ink-link { margin-top: 0; }
+
+/* Buying guides */
+.guide-index { margin-block: 48px; }
+.guide-index:first-child { margin-top: 0; }
+.guide-index a, .guide-link { color: var(--burgundy); text-decoration: underline; text-underline-offset: .25em; }
+.guide-index a { display: block; padding: .65em 0; border-bottom: var(--hairline); text-decoration: none; }
+.guide-index a:hover { text-decoration: underline; }
+.planner { background: var(--linen); margin: 40px 0; padding: clamp(18px,3vw,42px); border-top: 2px solid var(--burgundy); }
+.planner h3 { font: 400 clamp(32px,3vw,46px)/1.1 var(--display); color: var(--wine); }
+.planner p { font-size: 15px; line-height: 1.55; margin-top: 12px; }
+.planner > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: 18px; margin: 26px 0; }
+.planner label { display: flex; flex-direction: column; justify-content: end; gap: 5px; font-size: 14px; font-weight: 550; }
+.planner :is(input,select) { background: var(--ivory); font-size: 16px; font-weight: 400; min-height: 46px; width: 100%; padding: 10px; border-bottom: 1px solid var(--muted); }
+.planner output:not(:empty) { display: block; margin-top: 22px; line-height: 1.7; color: var(--wine); overflow-wrap: anywhere; }
+.guide-table { overflow-x: auto; margin-block: 26px; }
+.guide-table table { width: 100%; text-align: left; line-height: 1.45; }
+.guide-table :is(th,td) { padding: 14px 9px; vertical-align: top; border-bottom: var(--hairline); }
+.guide-table thead { color: var(--ivory); background: var(--wine); }
+.guide-faq details { border-bottom: var(--hairline); }
+.guide-faq summary { padding-block: 20px; cursor: pointer; color: var(--wine); font-size: 18px; }
+.guide-faq p { padding-bottom: 24px; }
+.journal-end .ink-link { display: flex; width: fit-content; margin-top: 16px; }
+@media(max-width:540px) {
+  .guide-table :is(th,td) { padding: 10px 5px; font-size: 14px; overflow-wrap: anywhere; }
+  .feature-heading h1 { overflow-wrap: anywhere; }
+}
+
+.planner .frame-help { grid-column: 1/-1; margin: 0; }

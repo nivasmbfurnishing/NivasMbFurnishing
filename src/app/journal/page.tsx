@@ -23,7 +23,7 @@ export default function JournalPage() {
       "@type": "BlogPosting", headline: storyTitle(story), url: siteConfig.siteUrl + storyPath(story),
       datePublished: story.published, dateModified: story.modified,
       author: { "@type": "Organization", name: siteConfig.brandName, url: siteConfig.siteUrl },
-      image: siteConfig.siteUrl + "/images/" + story.cover.id + ".jpg",
+      image: siteConfig.siteUrl + "/images/" + story.cover.id + (story.guide ? ".webp" : ".jpg"),
     })),
   };
   return (

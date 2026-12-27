@@ -39,6 +39,7 @@ export function collectionMetadata(id: string): Metadata {
 export function LocalCollection({ id }: { id: string }) {
   const { page, item, study, hero } = getCollection(id);
   const article = stories.find(story => story.slug === page.journal);
+  const guide = stories.find(story => story.guide?.id === id);
   const related = collections.filter(other => page.related.includes(other.id));
   const url = siteConfig.siteUrl + item.href;
   const trail = breadcrumbs([{ name: "Collections", path: "/collections" }, { name: item.label, path: item.href }]);
@@ -96,6 +97,7 @@ export function LocalCollection({ id }: { id: string }) {
       <div className="wrap catalogue-advice">
         <div>
           {page.sections.map(({heading, text}) => <section key={heading}><h2>{heading}</h2><p>{text}</p></section>)}
+          {guide && <p><Link href={storyPath(guide)} className="guide-link">{guide.title} ↗</Link></p>}
           {article && <Link className="ink-link" href={storyPath(article)}>{article.title} <ArrowUpRight /></Link>}
         </div>
         <section>

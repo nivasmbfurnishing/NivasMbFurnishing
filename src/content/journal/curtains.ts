@@ -8,7 +8,7 @@ export const curtains: Story = {
   seoTitle: "How to Choose Curtains for Your Home | NIVAS Jamshedpur",
   description: "Compare curtain fabrics, sheers, blackout linings and measurements for living rooms and bedrooms, with practical advice from NIVAS in Bistupur, Jamshedpur.",
   published: "2026-12-20",
-  modified: "2026-12-20",
+  modified: "2026-12-27",
   intro: "A window can look wonderful at nine in the morning and make the sofa impossible to sit on by four. Spend a day with the light in your room before you decide how to dress it.",
   cover: { id: "journal-curtains", alt: "Morning light through embroidered, floor-length linen drapes and ivory sheers behind a striped wine armchair" },
   chapters: [

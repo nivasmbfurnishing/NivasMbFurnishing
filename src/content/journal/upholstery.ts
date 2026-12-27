@@ -10,7 +10,7 @@ export const upholstery: Story = {
   description:
     "Compare chenille, bouclé, velvet, linen and performance sofa fabrics for Indian homes. Practical upholstery advice from NIVAS in Bistupur, Jamshedpur.",
   published: "2026-12-22",
-  modified: "2026-12-22",
+  modified: "2026-12-27",
   intro:
     "A sofa looks very different on its hundredth evening than it does on the afternoon it arrives. Between summer humidity, fine city dust and everyday family life, the weave you choose matters more than the frame.",
   cover: {

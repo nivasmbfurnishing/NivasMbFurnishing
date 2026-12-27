@@ -9,7 +9,7 @@ export const furnishing: Story = {
   seoTitle: "7 Timeless Luxury Home Furnishing Ideas | The NIVAS Journal",
   description: "Style a welcoming Indian home with seven ideas for choosing sofa fabrics, layered bedding, curtains, crockery and home décor from NIVAS in Jamshedpur.",
   published: "2026-12-20",
-  modified: "2026-12-22",
+  modified: "2026-12-27",
   intro: "Think of the room people drift back to after dinner. There is a seat for everyone, somewhere to put down a cup, and light that makes you want to stay a little longer. How do you furnish for that feeling?",
   cover: { id: "journal-living", alt: "An oatmeal sofa with olive cushions and a printed lumbar beneath a rust-coloured painting, facing a low walnut table" },
   chapters: [

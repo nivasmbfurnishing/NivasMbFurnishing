@@ -1,3 +1,6 @@
+import { ContactLink } from "@/components/ui/ContactLink";
+import { Planner } from "@/components/journal/Planner";
+import { JournalEvents } from "@/components/journal/JournalEvents";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -7,7 +10,7 @@ import { ArrowUpRight } from "lucide-react";
 import { StoryPreview } from "@/components/journal/JournalSpread";
 import { siteConfig } from "@/config/site-config";
 import { collections } from "@/data/collections";
-import { findPhoto, formatDate, stats, stories, storyPath, storySeparator, storyTitle } from "@/data/journal";
+import { readingList, findPhoto, formatDate, stats, stories, storyPath, storySeparator, storyTitle } from "@/data/journal";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -23,7 +26,7 @@ async function getStory(params: Params["params"]) {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const story = await getStory(params);
   const { seoTitle: title, description, cover } = story;
-  const images = [{ url: "/images/" + cover.id + ".jpg", width: 1200, height: 630, alt: cover.alt }];
+  const images = story.guide ? [{ url: "/images/" + cover.id + ".webp", alt: cover.alt }] : [{ url: "/images/" + cover.id + ".jpg", width: 1200, height: 630, alt: cover.alt }];
   return {
     title, description, alternates: { canonical: storyPath(story) },
     openGraph: {
@@ -57,25 +60,26 @@ async function ArticleBody({ params }: Params) {
   const { minutes, words } = stats(story);
   const url = siteUrl + storyPath(story);
   const title = storyTitle(story);
-  const publisher = {
-    "@type": "Organization", name: brandName, url: siteUrl,
-    logo: { "@type": "ImageObject", url: siteUrl + "/brand/nivas-logo-transparent.png" },
-  };
+  const publisher = { "@id": siteUrl + "/#store" };
+  const { guide } = story;
+  const links = readingList(story);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: title, inLanguage: "en-IN",
+        mainEntity: { "@id": url + "#article" }, publisher, breadcrumb: { "@id": url + "#trail" } },
       {
         "@type": "BlogPosting", "@id": url + "#article", url,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         headline: title, description: story.description, articleSection: story.category,
-        image: [siteUrl + "/images/" + story.cover.id + ".webp", siteUrl + "/images/" + story.cover.id + ".jpg"],
+        image: [siteUrl + "/images/" + story.cover.id + ".webp", ...(guide ? [] : [siteUrl + "/images/" + story.cover.id + ".jpg"])],
         datePublished: story.published, dateModified: story.modified, inLanguage: "en-IN",
         wordCount: words, timeRequired: "PT" + minutes + "M", author: publisher, publisher,
-        citation: story.source?.href,
+        citation: guide?.references.map(([,href]) => href) ?? story.source?.href,
         isPartOf: { "@type": "Blog", name: "The NIVAS Journal", url: siteUrl + "/journal" },
       },
       {
-        "@type": "BreadcrumbList",
+        "@type": "BreadcrumbList", "@id": url + "#trail",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
           { "@type": "ListItem", position: 2, name: "The NIVAS Journal", item: siteUrl + "/journal" },
@@ -84,10 +88,11 @@ async function ArticleBody({ params }: Params) {
       },
     ],
   };
-  const related = stories.length > 1 ? stories[(stories.indexOf(story) + 1) % stories.length] : undefined;
+  const related = links[0] ?? stories[(stories.indexOf(story) + 1) % stories.length];
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
+      <JournalEvents key={story.slug} slug={story.slug} category={story.category} />
       <article className="feature">
         <div className="reading-progress" aria-hidden="true" />
         <header className="feature-heading wrap">
@@ -104,16 +109,31 @@ async function ArticleBody({ params }: Params) {
           </div>
         </header>
         <div className="feature-cover">
-          <Image src={"/images/" + story.cover.id + ".webp"} alt={story.cover.alt} fill sizes="100vw" />
+          <Image src={"/images/" + story.cover.id + ".webp"} alt={story.cover.alt} preload fill sizes="100vw" />
         </div>
         <div className="feature-content">
+          {guide && <nav aria-label="In this guide" className="reading-column guide-index">
+            <h2>In this guide</h2>
+            <a href="#planner">{guide.id === "tableware" ? "Dinner set selector" : "Jump to calculator"} ↓</a>
+            {story.chapters.map(({heading}, i) => <a key={heading} href={"#part-"+i}>{heading}</a>)}
+            <a href="#questions">Frequently asked questions</a>
+          </nav>}
           {story.chapters.map(({ heading, paragraphs, quote, spread, collection }, i) => {
             const category = collections.find((c) => c.id === collection);
             return (
-              <section key={heading}>
+              <section key={heading} id={"part-"+i}>
                 <div className="reading-column">
                   <h2><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{heading}</h2>
                   {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {guide && i === 0 && <>
+                    <Planner id={guide.id} />
+                    <div className="guide-table" role="region" aria-label="Comparison" tabIndex={0}>
+                      <table>
+                        <thead><tr>{guide.table[0].map(cell => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+                        <tbody>{guide.table.slice(1).map(row => <tr key={row[0]}>{row.map((cell,j) => j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody>
+                      </table>
+                    </div>
+                  </>}
                   {category && (
                     <Link className="ink-link" href={category.href ?? "/#collection-" + category.id}>Explore {category.title} <ArrowUpRight /></Link>
                   )}
@@ -135,7 +155,19 @@ async function ArticleBody({ params }: Params) {
               </section>
             );
           })}
+          {guide && <section id="questions" className="reading-column guide-faq">
+            <h2>Frequently asked questions</h2>
+            {guide.faq.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          </section>}
+          {links.length > 0 && <nav className="reading-column guide-index" aria-label="Related reading">
+            <h2>Further reading</h2>
+            {links.map(item => <Link key={item.slug} href={storyPath(item)}>{item.title} ↗</Link>)}
+            {guide?.id === "tableware" && <Link href="/collections/home-decor">Home décor for the table ↗</Link>}
+          </nav>}
           <div className="reading-column endnote">
+            {guide && <p>Sources checked on {formatDate(story.modified)}
+              {guide.references.map(([label,href]) => <a style={{ display: "block" }} key={href} href={href}>{label}</a>)}
+            </p>}
             {story.source && <p>Opening coverage in <a href={story.source.href}>{story.source.label}</a></p>}
             <p>{story.photoNote ?? "Room studies and textile details are AI-generated styling illustrations. Visit the showroom to see the current collection."}</p>
           </div>
@@ -144,8 +176,14 @@ async function ArticleBody({ params }: Params) {
       <section className="journal-end wrap">
         <div>
           <p className="eyebrow">Bistupur, Jamshedpur</p>
+          {guide ? <>
+            <h2>Plan a visit<br /><em>to NIVAS.</em></h2>
+            <ContactLink className="button wine" to="whatsapp" message={`Hello NIVAS, I read “${story.title}”. Could you help me compare options and prepare an estimate for my requirements?`}>Enquire on WhatsApp <ArrowUpRight /></ContactLink>
+            <ContactLink className="ink-link" to="maps">Get directions <ArrowUpRight /></ContactLink>
+          </> : <>
           <h2>See the fabrics<br /><em>in person.</em></h2>
           <Link className="button wine" href="/#showroom">Visit our showroom <ArrowUpRight /></Link>
+          </>}
           <Link className="ink-link" href="/#contact">Contact NIVAS <ArrowUpRight /></Link>
         </div>
         {related && <div><h2 className="eyebrow">Read next</h2><StoryPreview story={related} /></div>}

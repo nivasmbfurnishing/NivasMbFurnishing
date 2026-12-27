@@ -10,7 +10,7 @@ export const blinds: Story = {
   description:
     "Compare roller, zebra and Roman blinds with Somfy motorised tracks and sheer curtains for Indian sunlight. Visit NIVAS in Bistupur, Jamshedpur.",
   published: "2026-12-22",
-  modified: "2026-12-22",
+  modified: "2026-12-27",
   intro:
     "West-facing windows and tall apartment balconies bring welcome light in the morning and relentless heat by three in the afternoon. Choosing the right blind—or pairing one with a sheer curtain—solves both without darkening the room.",
   cover: {

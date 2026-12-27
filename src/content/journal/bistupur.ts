@@ -9,7 +9,7 @@ export const bistupur: Story = {
   seoTitle: "NIVAS Home Furnishing Store in Bistupur, Jamshedpur",
   description: `Visit NIVAS by MB Furnishing at ${siteConfig.location.street}, Jamshedpur. Explore curtains, sofa fabrics, bedding and décor in one of Jharkhand’s largest furnishing showrooms.`,
   published: "2026-12-20",
-  modified: "2026-12-22",
+  modified: "2026-12-27",
   intro: "What would you take to a large furnishing showroom? We’d bring something small. A cushion cover from a favourite chair can help you find your way through an entire room’s worth of choices.",
   cover: {
     id: "showroom/bistupur",

@@ -7,7 +7,7 @@ export const localPages = [
       "blinds",
       "upholstery"
     ],
-    "modified": "2026-12-22",
+    "modified": "2026-12-27",
     "intro": "Explore curtains at NIVAS in Bistupur, Jamshedpur. Start with the light you want to keep, the privacy you need after sunset and the space each panel has to gather beside the glass.",
     "sections": [
       {
@@ -54,7 +54,7 @@ export const localPages = [
       "curtains",
       "flooring"
     ],
-    "modified": "2026-12-22",
+    "modified": "2026-12-27",
     "intro": "Visit NIVAS in Bistupur, Jamshedpur to explore blinds for bedrooms, balconies and workspaces. Bring a photo of the open window so you can compare how each blind would sit beside its handle and frame.",
     "sections": [
       {
@@ -148,7 +148,7 @@ export const localPages = [
       "curtains",
       "flooring"
     ],
-    "modified": "2026-12-22",
+    "modified": "2026-12-27",
     "intro": "Explore sofa fabrics at NIVAS in Bistupur, Jamshedpur. A useful shortlist starts with how your sofa is used, how its cushions are shaped and which colours already appear in the room.",
     "sections": [
       {
@@ -235,7 +235,7 @@ export const localPages = [
     ]
   },
   {
-    id: "wallpapers", name: "Designer Wallpapers", modified: "2026-12-22",
+    id: "wallpapers", name: "Designer Wallpapers", modified: "2026-12-27",
     intro: "Explore designer wallpapers at NIVAS in Bistupur, Jamshedpur. Start with the wall you see from your favourite chair, then compare how a fine weave, a small floral and a sweeping botanical change its proportions.",
     related: ["curtains", "flooring", "decor"], journal: "timeless-luxury-home-furnishing-ideas",
     sections: [
@@ -267,7 +267,7 @@ export const localPages = [
     ],
   },
   {
-    id: "tableware", name: "Crockery & Tableware", modified: "2026-12-22",
+    id: "tableware", name: "Crockery & Tableware", modified: "2026-12-27",
     intro: "Explore crockery and tableware at NIVAS in Bistupur, Jamshedpur. Think through a meal you often serve and build the setting around the plates, bowls and serving pieces that actually reach the table.",
     related: ["decor", "flooring"], journal: "timeless-luxury-home-furnishing-ideas",
     sections: [
