@@ -111,7 +111,7 @@ export function LocalCollection({ id }: { id: string }) {
         <div className="visit-photo"><Image src={"/images/collections/" + study.visit + ".webp"} alt={visits[study.visit]} fill sizes="(max-width:720px) 100vw, 49vw" /></div>
         <div>
           <h2>Experience the Collection <em>in Person</em></h2>
-          <Address /><p>Daily {siteConfig.hours.opens}–{siteConfig.hours.closes}</p>
+          <Address /><p>{siteConfig.displayHours}</p>
           <div className="collection-links">
             <ContactLink className="button wine" to="whatsapp" message={message}><WhatsAppIcon /> Enquire on WhatsApp</ContactLink>
             <ContactLink className="ink-link" to="phone"><Phone />Call the showroom</ContactLink>
