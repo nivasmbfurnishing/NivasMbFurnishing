@@ -6,7 +6,7 @@ export const siteConfig = {
   alternateName: "NIVAS by M B Furnishing",
   geo: { latitude: 22.7928218, longitude: 86.1847978 },
   hours: { opens: "10:00", closes: "20:30" },
-  displayHours: "Daily 10:00 AM – 8:30 PM",
+  displayHours: "Wed–Mon, 10:00 AM – 8:30 PM (Closed Tuesdays)",
   homeModified: "2026-12-22",
   legacyBrand: "MB Furnishing",
   siteUrl: "https://www.nivasbymbfurnishing.com",

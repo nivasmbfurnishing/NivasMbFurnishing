@@ -18,7 +18,7 @@ export const storeGraph = {
       geo: { "@type": "GeoCoordinates", ...siteConfig.geo },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        dayOfWeek: ["Monday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         ...siteConfig.hours,
       },
       address: {
