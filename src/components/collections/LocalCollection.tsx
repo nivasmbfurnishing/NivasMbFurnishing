@@ -26,8 +26,8 @@ function getCollection(id: string) {
 
 export function collectionMetadata(id: string): Metadata {
   const { page, item, hero } = getCollection(id);
-  const title = page.name + " in Bistupur, Jamshedpur | NIVAS";
-  const description = page.intro;
+  const title = page.seoTitle ?? `${page.name} in Bistupur, Jamshedpur | NIVAS`;
+  const description = page.seoDescription ?? page.intro;
   const images = [hero];
   return {
     title, description, alternates: { canonical: item.href },
@@ -45,7 +45,8 @@ export function LocalCollection({ id }: { id: string }) {
   const trail = breadcrumbs([{ name: "Collections", path: "/collections" }, { name: item.label, path: item.href }]);
   const schema = {
     "@context": "https://schema.org", "@type": "CollectionPage", url,
-    name: page.name + " in Bistupur, Jamshedpur", description: page.intro,
+    name: page.h1Lead && page.h1Accent ? `${page.h1Lead} ${page.h1Accent}` : `${page.name} in Bistupur, Jamshedpur`,
+    description: page.seoDescription ?? page.intro,
     isPartOf: { "@id": siteConfig.siteUrl + "/#website" },
     image: siteConfig.siteUrl + hero.url,
     mainEntity: { "@type": "ItemList", itemListElement: study.styles.map((style, i) => ({
@@ -65,7 +66,7 @@ export function LocalCollection({ id }: { id: string }) {
           loading="eager" fetchPriority="high" />
         <div className="wrap">
           <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/collections">Collections</Link> / <span aria-current="page">{item.label}</span></nav>
-          <h1>{page.name} <em>in Jamshedpur</em></h1>
+          <h1>{page.h1Lead ?? page.name} <em>{page.h1Accent ?? "in Jamshedpur"}</em></h1>
           <a className="ink-link" href="#visit">Visit the showroom <ArrowUpRight /></a>
         </div>
       </header>
@@ -76,6 +77,11 @@ export function LocalCollection({ id }: { id: string }) {
       <section className="wrap">
         <h2 className="eyebrow">{study.focus}</h2>
         <Gallery styles={study.styles} />
+        {page.seoCopy && (
+          <div className="catalogue-seo-copy">
+            {page.seoCopy.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        )}
       </section>
       <section className="study-brands">
         <div className="wrap">

@@ -1,7 +1,31 @@
-export const localPages = [
+export type LocalPage = {
+  id: string;
+  name: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  h1Lead?: string;
+  h1Accent?: string;
+  seoCopy?: string[];
+  journal: string;
+  related: string[];
+  modified: string;
+  intro: string;
+  sections: { heading: string; text: string }[];
+  faqs: { question: string; answer: string }[];
+};
+
+export const localPages: LocalPage[] = [
   {
     "id": "curtains",
     "name": "Curtains",
+    "seoTitle": "Curtains & Drapes Shop in Jamshedpur | NIVAS MB Furnishing",
+    "seoDescription": "Shop custom curtains, sheer drapes, and motorized tracks in Bistupur, Jamshedpur. Authorized dealer for D'Decor, Sansaar, Sabyasachi & Somfy. Visit NIVAS.",
+    "h1Lead": "Custom Curtains & Drapes",
+    "h1Accent": "in Bistupur, Jamshedpur",
+    "seoCopy": [
+      "Looking for curtains in Jamshedpur that balance natural light, privacy, and timeless style? At NIVAS by MB Furnishing in Bistupur Market, we offer one of Jharkhand’s largest curated fabric libraries—featuring woven linens, rich velvets, embroidered cottons, raw silks, and blackout drapes from D'Decor, Sansaar, Sabyasachi, and H&H Furnishings.",
+      "Whether you are dressing tall living room windows or cozy bedrooms, our in-house team handles on-site window measurement, custom tailoring, eyelet and pinch-pleat stitching, and Somfy motorized curtain track installation across Jamshedpur. Visit our showroom at 199, Bistupur Market to feel the fabrics in natural light."
+    ],
     "journal": "how-to-choose-perfect-curtains-for-your-home",
     "related": [
       "blinds",
@@ -49,6 +73,13 @@ export const localPages = [
   {
     "id": "blinds",
     "name": "Blinds",
+    "seoTitle": "Window & Motorized Blinds in Jamshedpur | Marvel & Somfy – NIVAS",
+    "seoDescription": "Shop Roman, roller, zebra, wooden, and motorized blinds in Bistupur, Jamshedpur. Authorized Marvel Blinds & Somfy automation dealer at NIVAS.",
+    "h1Lead": "Custom Window & Motorized Blinds",
+    "h1Accent": "in Bistupur, Jamshedpur",
+    "seoCopy": [
+      "Control light, heat, and privacy with precision-fitted window blinds in Jamshedpur from NIVAS by MB Furnishing. Explore Roman fabric blinds, sleek roller shades, zebra day-night blinds, wooden Venetian slats, and honeycomb blinds from Marvel Blinds. For modern homes and offices, we specialize in Somfy motorized blinds with remote and smart-home control—backed by accurate on-site measurement and clean installation anywhere in Jamshedpur."
+    ],
     "journal": "motorised-blinds-and-window-styling-guide-indian-homes",
     "related": [
       "curtains",
@@ -96,6 +127,14 @@ export const localPages = [
   {
     "id": "mattresses",
     "name": "Mattresses",
+    "seoTitle": "Mattress Shop in Jamshedpur | King Koil Dealer – NIVAS",
+    "seoDescription": "Explore orthopedic, memory foam, and luxury spring mattresses at NIVAS by MB Furnishing in Bistupur, Jamshedpur. Official King Koil Mattress Studio.",
+    "h1Lead": "Luxury & Orthopedic Mattresses",
+    "h1Accent": "in Bistupur, Jamshedpur",
+    "seoCopy": [
+      "Experience better sleep at the official King Koil Mattress Studio at NIVAS by MB Furnishing in Bistupur, Jamshedpur. Choosing the right mattress requires testing support and comfort in person—our showroom lets you compare orthopedic back-support mattresses, pocket-spring designs, natural latex, and plush memory foam side by side.",
+      "We supply standard single, queen, and king sizes along with custom-size mattresses tailored to your bed frame, complete with doorstep delivery across Bistupur, Sakchi, Sonari, Kadma, and Telco."
+    ],
     "journal": "best-mattress-and-cotton-bedding-guide-jamshedpur",
     "related": [
       "upholstery",
@@ -143,6 +182,13 @@ export const localPages = [
   {
     "id": "upholstery",
     "name": "Sofa Fabric",
+    "seoTitle": "Sofa Fabrics & Upholstery Shop in Jamshedpur | D'Decor & Sansaar",
+    "seoDescription": "Shop stain-resistant velvet, linen, bouclé, and leatherette sofa upholstery fabrics in Bistupur, Jamshedpur. Explore D'Decor & Sansaar at NIVAS.",
+    "h1Lead": "Luxury Sofa Fabrics & Upholstery",
+    "h1Accent": "in Bistupur, Jamshedpur",
+    "seoCopy": [
+      "Refresh your favorite sofa or custom-built seating with high-durability sofa fabrics and upholstery in Jamshedpur at NIVAS by MB Furnishing. Browse thousands of textures—including woven linens, rich velvets, pet-friendly suede, bouclé, and premium leatherettes from D'Decor, Sansaar, and H&H Furnishings. Visit 199, Bistupur Market to compare rub-count durability, colorfastness, and texture swatches under natural light."
+    ],
     "journal": "best-sofa-fabric-indian-homes-upholstery-guide",
     "related": [
       "curtains",
@@ -190,6 +236,13 @@ export const localPages = [
   {
     "id": "flooring",
     "name": "Wooden Flooring",
+    "seoTitle": "Wooden Flooring Shop in Jamshedpur | Laminate & Herringbone – NIVAS",
+    "seoDescription": "Explore durable laminate, engineered, and herringbone wooden flooring in Bistupur, Jamshedpur at NIVAS by MB Furnishing. Supply & installation available.",
+    "h1Lead": "Premium Wooden Flooring",
+    "h1Accent": "in Bistupur, Jamshedpur",
+    "seoCopy": [
+      "Add warmth and lasting elegance to bedrooms, living spaces, and studios with wooden flooring in Jamshedpur from NIVAS by MB Furnishing. Compare scratch-resistant AC4/AC5 laminate planks, classic herringbone patterns, and engineered wood finishes in person at our Bistupur showroom. We handle subfloor inspection, underlayment, skirting, and complete dust-free installation across Jamshedpur."
+    ],
     "journal": "wooden-flooring-laminate-spc-guide-jamshedpur-jharkhand",
     "related": [
       "upholstery",
@@ -236,6 +289,13 @@ export const localPages = [
   },
   {
     id: "wallpapers", name: "Designer Wallpapers", modified: "2026-12-27",
+    seoTitle: "Designer Wallpapers in Jamshedpur | Nilaya & Sabyasachi – NIVAS",
+    seoDescription: "Transform your walls with luxury designer wallpapers in Bistupur, Jamshedpur. Authorized dealer for Nilaya by Asian Paints & Sabyasachi. Expert installation.",
+    h1Lead: "Designer Wallpapers & Wall Coverings",
+    h1Accent: "in Jamshedpur",
+    seoCopy: [
+      "Elevate any feature wall or entire room with curated designer wallpapers in Jamshedpur at NIVAS by MB Furnishing. As an authorized showroom in Bistupur Market for Nilaya by Asian Paints and Sabyasachi, we offer botanical murals, textured grasscloths, metallic finishes, and moisture-resistant vinyl wallpapers suited for Jharkhand’s climate. Our team provides sample books at our showroom alongside professional surface assessment and seamless wall installation across Bistupur, Kadma, Sonari, and Sakchi."
+    ],
     intro: "Explore designer wallpapers at NIVAS in Bistupur, Jamshedpur. Start with the wall you see from your favourite chair, then compare how a fine weave, a small floral and a sweeping botanical change its proportions.",
     related: ["curtains", "flooring", "decor"], journal: "timeless-luxury-home-furnishing-ideas",
     sections: [

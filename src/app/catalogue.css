@@ -53,7 +53,7 @@
 .catalogue-hero .wrap { display:flex; flex-direction:column; align-items:flex-start; min-height:clamp(480px,71svh,950px); padding:clamp(26px,3vw,62px) 0 5vw; }
 .catalogue-hero nav { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; }
 .catalogue-hero nav a:hover { text-decoration:underline; }
-.catalogue-hero h1 { font-size:clamp(68px,7.8vw,158px); line-height:.97; letter-spacing:-.03em; margin: auto 0 22px; padding-top:45px; }
+.catalogue-hero h1 { font-size:clamp(46px,5.2vw,98px); line-height:1.02; letter-spacing:-.03em; margin: auto 0 22px; padding-top:45px; max-width:16ch; text-wrap:balance; }
 .catalogue-hero em { display:block; font-size:.79em; }
 .catalogue-hero .ink-link { color:var(--ivory); }
 .catalogue-intro, .catalogue-advice { display:grid; grid-template-columns:1.15fr 1fr; gap:8vw; align-items:center; padding-block:clamp(58px,6vw,130px); }
@@ -78,6 +78,7 @@
 .study-controls small { display:block; margin-top:6px; font:400 13px var(--font-dm-sans), sans-serif; }
 .study-controls button { flex:none; }
 .study-brands { background:var(--linen); padding-block:clamp(45px,5.4vw,96px); margin-top:7vw; }
+.catalogue-seo-copy { max-width:74ch; margin-top:clamp(30px,3.2vw,54px); display:grid; gap:16px; color:var(--muted); font-size:clamp(15px,1.1vw,18px); line-height:1.8; }
 .study-brands .wrap { display:flex; justify-content:center; align-items:center; gap:7vw; }
 .study-brands h2, .catalogue-advice h2 { font-size:clamp(34px,3vw,60px); margin-bottom:18px; color:var(--wine); }
 .study-brands .prose { max-width:55ch; }
@@ -109,7 +110,7 @@
 }
 @media(max-width:720px) {
   .catalogue-hero .wrap { min-height:60svh; padding-bottom:36px; }
-  .catalogue-hero h1 { font-size:clamp(50px,13vw,76px); }
+  .catalogue-hero h1 { font-size:clamp(36px,9.6vw,60px); max-width:14ch; }
   .catalogue-hero nav { font-size:12px; gap:8px; }
   .catalogue-intro, .catalogue-advice, .catalogue-visit { grid-template-columns:1fr; gap:24px; }
   .catalogue-page[data-category] .study-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 12px; }
