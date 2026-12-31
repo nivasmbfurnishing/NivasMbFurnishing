@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
       images: [
-        `${siteConfig.siteUrl}/images/living.webp`,
+        siteConfig.siteUrl + siteConfig.homeImage.url,
         `${siteConfig.siteUrl}/images/showroom/interior.webp`,
       ],
     },

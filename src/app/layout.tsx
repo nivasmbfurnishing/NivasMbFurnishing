@@ -40,13 +40,8 @@ export const metadata: Metadata = {
   publisher: siteConfig.brandName,
   category: "Home Furnishings & Decor",
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
-      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
-      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
+    apple: { url: "/apple-icon.png", sizes: "512x512", type: "image/png" },
   },
   alternates: {
     canonical: "/",
@@ -68,20 +63,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.brandName,
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
-    images: [
-      {
-        url: "/images/nivas.jpg",
-        width: 1200,
-        height: 630,
-        alt: "A sunlit living room with curtains and embroidered cushions — NIVAS by MB Furnishing",
-      },
-    ],
+    images: [siteConfig.homeImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
-    images: ["/images/nivas.jpg"],
+    images: [siteConfig.homeImage.url],
   },
 };
 
